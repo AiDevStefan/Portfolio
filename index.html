@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <meta
+      name="description"
+      content="Алексей Ковалёв — Frontend Developer. React, TypeScript и аккуратные интерфейсы."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Алексей Ковалёв — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Портфолио frontend-разработчика: проекты, стек и контакты."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Алексей Ковалёв — Frontend Developer</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme')
+          var isLight = stored === 'light'
+          document.documentElement.classList.toggle('dark', !isLight)
+          document.documentElement.style.colorScheme = isLight ? 'light' : 'dark'
+        } catch (error) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Алексей Ковалёв — Frontend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      @page { size: A4; margin: 0; }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: #111111;
+        background: #ffffff;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page { width: 210mm; min-height: 297mm; padding: 18mm 18mm 16mm; }
+      header { padding-bottom: 18px; border-bottom: 1px solid #e5e5e5; }
+      h1 { font-size: 24pt; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+      .role { margin-top: 6px; font-size: 10.5pt; color: #525252; }
+      .contacts { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 9pt; color: #525252; }
+      .contacts a { color: #2563eb; text-decoration: none; }
+      .summary { margin-top: 18px; color: #404040; font-size: 10pt; line-height: 1.65; }
+      .layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; margin-top: 22px; }
+      section { margin-bottom: 20px; }
+      h2 { font-size: 9pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #111111; margin-bottom: 10px; }
+      .item { margin-bottom: 14px; }
+      .item:last-child { margin-bottom: 0; }
+      .item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+      .item-title { font-size: 10.5pt; font-weight: 600; color: #111111; }
+      .item-meta { font-size: 8.5pt; color: #737373; white-space: nowrap; }
+      .item-sub { margin-top: 2px; font-size: 8.8pt; color: #737373; }
+      .item p { margin-top: 5px; font-size: 9.2pt; color: #404040; line-height: 1.6; }
+      ul.plain { list-style: none; }
+      ul.plain li { margin-bottom: 5px; font-size: 9.5pt; color: #404040; }
+      .stack { margin-top: 4px; font-size: 8.6pt; color: #737373; }
+      .sidebar { border-left: 1px solid #e5e5e5; padding-left: 22px; }
+      .small { font-size: 9.2pt; color: #404040; line-height: 1.7; }
+      .muted { color: #737373; }
+      footer { margin-top: 18px; padding-top: 10px; border-top: 1px solid #e5e5e5; font-size: 8pt; color: #737373; display: flex; justify-content: space-between; gap: 12px; }
+      footer a { color: #525252; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Алексей Ковалёв</h1>
+        <p class="role">Frontend Developer</p>
+        <div class="contacts">
+          <span><a href="mailto:aleksey.kovalev.dev@gmail.com">aleksey.kovalev.dev@gmail.com</a></span>
+          <span><a href="https://t.me/aleksey_kovalev">t.me/aleksey_kovalev</a></span>
+          <span><a href="https://github.com/alekseykovalev">github.com/alekseykovalev</a></span>
+          <span>Москва, удалённо</span>
+        </div>
+        <p class="summary">
+          Frontend-разработчик. Делаю интерфейсы на React и TypeScript, уделяю внимание
+          понятной структуре компонентов, аккуратной вёрстке и предсказуемому поведению UI.
+        </p>
+      </header>
+
+      <div class="layout">
+        <div>
+          <section>
+            <h2>Проекты</h2>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">Kanban Task Manager</div>
+                <div class="item-meta">Pet-проект</div>
+              </div>
+              <div class="item-sub">React, TypeScript, Tailwind CSS, dnd-kit, localStorage</div>
+              <p>Канбан-доска для личных задач: колонки, карточки, drag-and-drop, сохранение состояния в браузере.</p>
+            </div>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">Portfolio Website</div>
+                <div class="item-meta">Pet-проект</div>
+              </div>
+              <div class="item-sub">React, TypeScript, Vite, Tailwind CSS</div>
+              <p>Личный сайт-портфолио с проектами, стеком и контактами. Адаптивная вёрстка, светлая и тёмная тема.</p>
+            </div>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">Currency Converter</div>
+                <div class="item-meta">Учебный проект</div>
+              </div>
+              <div class="item-sub">React, TypeScript, REST API, CSS Modules</div>
+              <p>Конвертер валют с актуальными курсами, выбором валют и расчётом суммы без перезагрузки страницы.</p>
+            </div>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">Notes App</div>
+                <div class="item-meta">Учебный проект</div>
+              </div>
+              <div class="item-sub">React, TypeScript, Vite, localStorage</div>
+              <p>Приложение для заметок: создание, редактирование, поиск и хранение данных в localStorage.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>О подходе</h2>
+            <ul class="plain">
+              <li>Понятные имена компонентов и предсказуемая структура.</li>
+              <li>Адаптивная вёрстка и базовая доступность интерфейса.</li>
+              <li>Аккуратная работа с состоянием и пользовательским вводом.</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <section>
+            <h2>Стек</h2>
+            <div class="small">
+              <strong>Languages</strong><br />
+              TypeScript, JavaScript, HTML, CSS
+            </div>
+            <div class="small" style="margin-top: 10px;">
+              <strong>Frameworks & Libraries</strong><br />
+              React, Next.js, Tailwind CSS, Zustand
+            </div>
+            <div class="small" style="margin-top: 10px;">
+              <strong>Tools</strong><br />
+              Git, Vite, Figma, ESLint
+            </div>
+          </section>
+
+          <section>
+            <h2>Образование</h2>
+            <div class="small">
+              Самостоятельное изучение frontend-разработки
+              <div class="muted" style="margin-top: 4px;">React, TypeScript, современная вёрстка</div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Языки</h2>
+            <div class="small">
+              Русский — родной<br />
+              English — B1, чтение документации
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        <span><a href="https://github.com/alekseykovalev">github.com/alekseykovalev</a></span>
+        <span>Обновлено в 2026 году</span>
+      </footer>
+    </div>
+  </body>
+</html>
