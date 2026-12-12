@@ -1,6 +1,6 @@
-# Portfolio
+# Портфолио Frontend-разработчика
 
-Личный сайт-портфолио frontend-разработчика.
+Личный сайт-портфолио на React + TypeScript. Минималистичный интерфейс, тёмная/светлая тема, анимации появления блоков.
 
 ## Стек
 
@@ -9,7 +9,6 @@
 - Vite
 - Tailwind CSS v4
 - Framer Motion
-- Lucide React
 
 ## Запуск
 
@@ -25,13 +24,7 @@ npm run build
 npm run preview
 ```
 
-## Проверка кода
-
-```bash
-npm run lint
-```
-
 ## Деплой
 
-- **Vercel**: импортируйте репозиторий в Vercel, команда сборки `npm run build`, директория `dist`.
-- **GitHub Pages**: в `vite.config.ts` укажите `base: '/имя-репозитория/'`, затем соберите проект и опубликуйте `dist`.
+- **Vercel**: импортируйте репозиторий, команда сборки `npm run build`, output — `dist` (base в `vite.config.ts` не нужен).
+- **GitHub Pages**: в `vite.config.ts` укажите `base: '/имя-репозитория/'`, затем соберите и опубликуйте `dist`.

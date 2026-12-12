@@ -7,8 +7,8 @@ export const projects: Project[] = [
       'Канбан-доска для личных задач: колонки, карточки, drag-and-drop и сохранение состояния в браузере.',
     note: 'Pet-проект',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'dnd-kit', 'localStorage'],
-    github: 'https://github.com/alekseykovalev/kanban-task-manager',
-    demo: 'https://kanban-task-manager-demo.vercel.app',
+    github: '#',
+    demo: '#',
   },
   {
     title: 'Portfolio Website',
