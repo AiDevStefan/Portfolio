@@ -26,8 +26,8 @@ export default function Hero() {
         <div className="relative mt-6 w-full max-w-3xl">
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[2%] top-1/2 -z-10 h-44 w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(149,161,249,0.95)_0%,rgba(149,161,249,0.35)_35%,transparent_72%)] blur-3xl sm:h-64"
-            animate={reduceMotion ? undefined : { scale: [0.92, 1.1, 0.92], opacity: [0.22, 0.28, 0.22] }}
+            className="pointer-events-none absolute left-[2%] top-1/2 -z-10 h-44 w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,92,0,0.95)_0%,rgba(255,92,0,0.35)_35%,transparent_72%)] blur-3xl sm:h-64"
+            animate={reduceMotion ? undefined : { scale: [0.92, 1.1, 0.92], opacity: [0.18, 0.24, 0.18] }}
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.svg
@@ -49,10 +49,10 @@ export default function Hero() {
               x="0"
               y="150"
               className="hero-signature"
-              fill="#95A1F9"
+              fill="#FF5C00"
               initial={reduceMotion ? false : { fillOpacity: 0 }}
-              animate={{ fillOpacity: 0.85 }}
-              transition={{ duration: 2, delay: 0.5, ease: 'easeInOut' }}
+              animate={{ fillOpacity: 1 }}
+              transition={{ duration: 1.8, delay: 0.5, ease: 'easeInOut' }}
             >
               Stefan
             </motion.text>
@@ -71,8 +71,8 @@ export default function Hero() {
               initial={reduceMotion ? false : { strokeDashoffset: 1000, strokeOpacity: 1 }}
               animate={{ strokeDashoffset: 0, strokeOpacity: 0 }}
               transition={{
-                strokeDashoffset: { duration: 2, delay: 0.5, ease: 'easeInOut' },
-                strokeOpacity: { duration: 0.6, delay: 2.5, ease: 'easeOut' },
+                strokeDashoffset: { duration: 1.8, delay: 0.5, ease: 'easeInOut' },
+                strokeOpacity: { duration: 0.5, delay: 2.2, ease: 'easeOut' },
               }}
             >
               Stefan
@@ -84,7 +84,7 @@ export default function Hero() {
           className="mt-2 text-base font-medium tracking-wide text-[var(--fg-muted)] sm:text-lg"
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: reduceMotion ? 0 : 2.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, delay: reduceMotion ? 0 : 2.0, ease: [0.16, 1, 0.3, 1] }}
         >
           Frontend Developer
         </motion.p>
@@ -93,7 +93,7 @@ export default function Hero() {
           className="mt-6 max-w-2xl text-base leading-7 text-[var(--fg-muted)] sm:text-lg"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.2, ease: [0.16, 1, 0.3, 1] }}
         >
           {profile.summary}
         </motion.p>
@@ -102,18 +102,18 @@ export default function Hero() {
           className="mt-8 flex flex-wrap items-center gap-3"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.4, ease: [0.16, 1, 0.3, 1] }}
         >
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
           >
             Смотреть проекты
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center rounded-md border border-[#FF5C00] bg-transparent px-4 py-2.5 text-sm font-medium text-[#FF5C00] transition-colors hover:bg-[#FF5C00] hover:text-[#000000]"
+            className="inline-flex items-center rounded-lg border border-[#FFFFFF] bg-transparent px-4 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#000000]"
           >
             Связаться
           </a>
