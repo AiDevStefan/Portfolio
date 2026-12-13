@@ -17,8 +17,8 @@ export interface Project {
   description: string
   note: string
   stack: string[]
-  github: string
-  demo?: string
+  repoUrl: string
+  demoUrl?: string | null
 }
 
 export interface SkillGroup {

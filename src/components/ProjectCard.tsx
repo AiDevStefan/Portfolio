@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+﻿import { ArrowUpRight, Atom, Binary, Braces, FileCode2, Terminal } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { BrandIcon } from './BrandIcon'
 import type { Project } from '../types'
@@ -8,8 +8,43 @@ interface ProjectCardProps {
   index: number
 }
 
+const icons = [Braces, Atom, FileCode2, Terminal, Binary]
+
+function getPreviewTheme(project: Project, index: number) {
+  const stack = project.stack.map((item) => item.toLowerCase())
+  const hasTs = stack.includes('typescript') || stack.includes('ts')
+  const hasJs = stack.includes('javascript') || stack.includes('js')
+
+  const accents = hasTs
+    ? [
+        { glow: 'bg-sky-500/[0.10] dark:bg-sky-400/[0.10]', line: 'rgba(14, 165, 233, 0.10)', iconColor: 'text-sky-600/20 dark:text-sky-400/15' },
+        { glow: 'bg-emerald-500/[0.10] dark:bg-emerald-400/[0.10]', line: 'rgba(16, 185, 129, 0.10)', iconColor: 'text-emerald-600/20 dark:text-emerald-400/15' },
+      ]
+    : hasJs
+      ? [
+          { glow: 'bg-amber-500/[0.10] dark:bg-amber-400/[0.10]', line: 'rgba(245, 158, 11, 0.10)', iconColor: 'text-amber-600/20 dark:text-amber-400/15' },
+          { glow: 'bg-violet-500/[0.10] dark:bg-violet-400/[0.10]', line: 'rgba(139, 92, 246, 0.10)', iconColor: 'text-violet-600/20 dark:text-violet-400/15' },
+        ]
+      : [{ glow: 'bg-rose-500/[0.10] dark:bg-rose-400/[0.10]', line: 'rgba(244, 63, 94, 0.09)', iconColor: 'text-rose-600/20 dark:text-rose-400/15' }]
+
+  const accent = accents[index % accents.length]
+  return { Icon: icons[index % icons.length], ...accent }
+}
+
+function hasValidUrl(url?: string | null): url is string {
+  return Boolean(url && url !== '#')
+}
+
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const reduceMotion = useReducedMotion()
+  const demoUrl = hasValidUrl(project.demoUrl) ? project.demoUrl : null
+  const repoUrl = hasValidUrl(project.repoUrl) ? project.repoUrl : null
+  const primaryHref = demoUrl ?? repoUrl ?? '#'
+  const primaryLabel = demoUrl
+    ? `Открыть демо проекта ${project.title}`
+    : `Открыть репозиторий проекта ${project.title} на GitHub`
+  const theme = getPreviewTheme(project, index)
+  const PreviewIcon = theme.Icon
 
   return (
     <motion.article
@@ -18,30 +53,62 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       whileHover={reduceMotion ? undefined : { y: -4 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.45, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group flex h-full flex-col rounded-lg border border-[#E5E5E5] bg-white p-5 transition-[box-shadow,border-color,background-color] duration-300 hover:shadow-lg hover:shadow-neutral-200/60 dark:border-[#27272A] dark:bg-[#09090B] dark:hover:shadow-black/20"
+      className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[#E5E5E5] bg-white p-5 transition-[box-shadow,border-color,background-color,transform] duration-300 hover:border-neutral-300 hover:shadow-lg hover:shadow-neutral-200/60 dark:border-[#27272A] dark:bg-[#09090B] dark:hover:border-neutral-600 dark:hover:shadow-black/20"
     >
-      <div className="overflow-hidden rounded-md border border-[#E5E5E5] bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#111113]">
+      <a
+        href={primaryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={primaryLabel}
+        className="absolute inset-0 z-0 rounded-lg"
+      >
+        <span className="sr-only">{primaryLabel}</span>
+      </a>
+
+      <div className="pointer-events-none overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F5F5F5] dark:border-[#27272A] dark:bg-[#111113]">
         <div className="relative aspect-[16/9] transition-transform duration-500 ease-out group-hover:scale-105">
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,rgba(0,0,0,0.02),transparent)] dark:bg-[linear-gradient(to_bottom_right,rgba(255,255,255,0.03),transparent)]" aria-hidden="true" />
-          <div className="absolute inset-x-4 top-4 flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2 rounded-full border border-[#D4D4D4] dark:border-[#3F3F46]" />
-            <span className="size-2 rounded-full border border-[#D4D4D4] dark:border-[#3F3F46]" />
-            <span className="size-2 rounded-full border border-[#D4D4D4] dark:border-[#3F3F46]" />
-          </div>
-          <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="h-1.5 w-16 rounded-full bg-[#E5E5E5] dark:bg-[#27272A]" aria-hidden="true" />
-              <p className="text-sm font-medium tracking-tight text-[#737373] dark:text-[#71717A]">{project.title}</p>
+          <div className="absolute inset-0 bg-gradient-to-br from-neutral-100 via-neutral-100 to-neutral-200 dark:from-neutral-900 dark:via-neutral-900 dark:to-neutral-800" aria-hidden="true" />
+          <div
+            className="absolute inset-0 opacity-70 dark:opacity-50"
+            style={{
+              backgroundImage: `linear-gradient(to right, ${theme.line} 1px, transparent 1px), linear-gradient(to bottom, ${theme.line} 1px, transparent 1px)`,
+              backgroundSize: '24px 24px',
+            }}
+            aria-hidden="true"
+          />
+          <div className={`absolute -right-4 -top-4 size-28 rounded-full blur-2xl ${theme.glow}`} aria-hidden="true" />
+          <div className={`absolute -bottom-6 left-8 size-24 rounded-full blur-2xl ${theme.glow}`} aria-hidden="true" />
+
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="size-2 rounded-full border border-neutral-300 bg-white/70 dark:border-neutral-700 dark:bg-neutral-800" />
+              <span className="size-2 rounded-full border border-neutral-300 bg-white/70 dark:border-neutral-700 dark:bg-neutral-800" />
+              <span className="size-2 rounded-full border border-neutral-300 bg-white/70 dark:border-neutral-700 dark:bg-neutral-800" />
             </div>
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A3A3A3] dark:text-[#52525B]">
+            <span className="rounded-md border border-neutral-200/80 bg-white/70 px-2 py-1 text-[10px] font-medium tracking-wide text-neutral-500 backdrop-blur-sm dark:border-neutral-700/80 dark:bg-neutral-900/70 dark:text-neutral-400">
               {project.stack[0]}
             </span>
+          </div>
+
+          <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+            <PreviewIcon className={`size-20 ${theme.iconColor}`} strokeWidth={1.25} />
+          </div>
+
+          <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="h-1.5 w-14 rounded-full bg-neutral-300/80 dark:bg-neutral-700" aria-hidden="true" />
+              <div className="h-1.5 w-24 rounded-full bg-neutral-200/90 dark:bg-neutral-800" aria-hidden="true" />
+              <p className="pt-1 text-sm font-medium tracking-tight text-neutral-500 dark:text-neutral-400">{project.title}</p>
+            </div>
+            <div className="rounded-md border border-neutral-200/70 bg-white/60 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:border-neutral-800 dark:bg-neutral-900/50 dark:text-neutral-500">
+              {project.note}
+            </div>
           </div>
         </div>
       </div>
 
       <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0 pr-2">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#737373] dark:text-[#71717A]">
             {project.note}
           </p>
@@ -49,6 +116,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             {project.title}
           </h3>
         </div>
+        <span
+          className="mt-3 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] text-[#737373] opacity-30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-neutral-300 group-hover:text-[#111111] group-hover:opacity-100 dark:border-[#27272A] dark:text-[#71717A] dark:group-hover:border-neutral-600 dark:group-hover:text-[#EDEDED]"
+          aria-hidden="true"
+        >
+          <ArrowUpRight className="size-4" />
+        </span>
       </div>
 
       <p className="mt-3 text-sm leading-6 text-[#525252] dark:text-[#A1A1AA]">{project.description}</p>
@@ -64,25 +137,29 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         ))}
       </ul>
 
-      <div className="mt-6 flex items-center gap-4 border-t border-[#E5E5E5] pt-4 text-sm dark:border-[#27272A]">
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 text-[#525252] transition-colors hover:text-[#111111] dark:text-[#A1A1AA] dark:hover:text-[#EDEDED]"
-        >
-          <BrandIcon name="github" className="size-4" />
-          GitHub
-        </a>
-        {project.demo && (
+      <div className="relative z-10 mt-6 flex items-center gap-4 border-t border-[#E5E5E5] pt-4 text-sm dark:border-[#27272A]">
+        {repoUrl && (
           <a
-            href={project.demo}
+            href={repoUrl}
             target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-[#2563EB] transition-colors hover:text-[#1D4ED8] dark:text-[#3B82F6] dark:hover:text-[#60A5FA]"
+            rel="noopener noreferrer"
+            aria-label={`Открыть репозиторий проекта ${project.title} на GitHub`}
+            className="inline-flex items-center gap-2 text-[#525252] transition-colors hover:text-[#111111] hover:underline underline-offset-4 dark:text-[#A1A1AA] dark:hover:text-[#EDEDED]"
           >
-            Смотреть кейс
-            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            <BrandIcon name="github" className="size-4" />
+            GitHub
+          </a>
+        )}
+        {demoUrl && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Открыть демо проекта ${project.title}`}
+            className="inline-flex items-center gap-2 text-[#525252] transition-colors hover:text-[#111111] hover:underline underline-offset-4 dark:text-[#A1A1AA] dark:hover:text-[#EDEDED]"
+          >
+            Демо
+            <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         )}
       </div>

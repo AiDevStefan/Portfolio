@@ -1,37 +1,42 @@
-import type { Project } from '../types'
+﻿import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
-    title: 'Kanban Task Manager',
+    title: 'Portfolio',
     description:
-      'Канбан-доска для личных задач: колонки, карточки, drag-and-drop и сохранение состояния в браузере.',
+      'Мое личное портфолио. Строгий дизайн, поддержка темной и светлой темы, плавные анимации.',
     note: 'Pet-проект',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'dnd-kit', 'localStorage'],
-    github: '#',
-    demo: '#',
+    stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
+    repoUrl: 'https://github.com/AiDevStefan/Portfolio',
+    demoUrl: 'https://portfolio-rouge-theta-d4e7p5sc41.vercel.app/',
   },
   {
-    title: 'Portfolio Website',
-    description:
-      'Личный сайт-портфолио с проектами, стеком и контактами. Минимальный интерфейс, адаптивная вёрстка и тёмная тема.',
+    title: 'Skynet Avatar',
+    description: 'Генератор аватарок (или интерфейс для работы с аватарами).',
     note: 'Pet-проект',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    github: 'https://github.com/alekseykovalev/portfolio',
+    stack: ['JavaScript', 'React'],
+    repoUrl: 'https://github.com/AiDevStefan/skynet-avatar',
   },
   {
-    title: 'Currency Converter',
+    title: 'Toptyzhka',
     description:
-      'Конвертер валют с актуальными курсами, выбором валют и расчётом суммы без перезагрузки страницы.',
-    note: 'Учебный проект',
-    stack: ['React', 'TypeScript', 'REST API', 'CSS Modules'],
-    github: 'https://github.com/alekseykovalev/currency-converter',
+      'Сайт для частного детского сада. Адаптивная верстка, современный интерфейс.',
+    note: 'Коммерческий проект',
+    stack: ['TypeScript', 'React'],
+    repoUrl: 'https://github.com/AiDevStefan/toptyzhka',
   },
   {
-    title: 'Notes App',
-    description:
-      'Приложение для заметок: создание, редактирование, поиск и хранение данных в localStorage.',
-    note: 'Учебный проект',
-    stack: ['React', 'TypeScript', 'Vite', 'localStorage'],
-    github: 'https://github.com/alekseykovalev/notes-app',
+    title: 'New Dashboard',
+    description: 'Панель управления (дашборд) с интерактивными элементами и графиками.',
+    note: 'Pet-проект',
+    stack: ['JavaScript', 'React'],
+    repoUrl: 'https://github.com/AiDevStefan/new-dashboard',
+  },
+  {
+    title: 'Datatasted',
+    description: 'Проект по работе с данными (Data App).',
+    note: 'Pet-проект',
+    stack: ['JavaScript'],
+    repoUrl: 'https://github.com/AiDevStefan/Datatasted',
   },
 ]
