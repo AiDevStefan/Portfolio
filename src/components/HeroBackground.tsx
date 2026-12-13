@@ -49,8 +49,8 @@ function buildWave(index: number, total: number): Wave {
     id: index,
     d,
     width: 0.5 + Math.random(),
-    opacity: 0.08 + Math.random() * 0.07,
-    dur: 3 + Math.random() * 5,
+    opacity: 0.05 + Math.random() * 0.03,
+    dur: 9 + Math.random() * 12,
     offset: PATTERN * 7,
     color: Math.random() > 0.5 ? '#FFFFFF' : '#B3BDFB',
   }
@@ -169,3 +169,4 @@ export default function HeroBackground() {
     </div>
   )
 }
+
