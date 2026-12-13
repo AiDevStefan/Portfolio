@@ -1,8 +1,8 @@
-import type { NavItem, SocialLink } from '../types'
+﻿import type { NavItem, SocialLink } from '../types'
 
 export const profile = {
-  name: 'Алексей Ковалёв',
-  role: 'Frontend Developer',
+  name: 'Stefan',
+  role: 'AI-Assisted Frontend Developer',
   location: 'Москва, удалённо',
   email: 'aleksey.kovalev.dev@gmail.com',
   resumeUrl: '/Resume-Aleksey-Kovalev.pdf',
