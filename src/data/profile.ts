@@ -4,10 +4,10 @@ export const profile = {
   name: 'Stefan',
   role: 'AI-Assisted Frontend Developer',
   location: 'Москва, удалённо',
-  email: 'aleksey.kovalev.dev@gmail.com',
+  email: '1stefan@ro.ru',
   resumeUrl: '/Resume-Aleksey-Kovalev.pdf',
   summary:
-    'Делаю интерфейсы на React и TypeScript. Фокус на понятной структуре, аккуратной вёрстке и предсказуемом поведении UI.',
+    'Использую AI-assisted development для ускорения. Проектирую архитектуру, контролирую типы и качество кода. React, TypeScript, Tailwind.',
 }
 
 export const navigation: NavItem[] = [
@@ -18,21 +18,27 @@ export const navigation: NavItem[] = [
 
 export const socials: SocialLink[] = [
   {
+    label: 'Email',
+    value: '1stefan@ro.ru',
+    href: 'mailto:1stefan@ro.ru',
+    icon: 'mail',
+  },
+  {
     label: 'GitHub',
-    href: 'https://github.com/alekseykovalev',
-    handle: 'github.com/alekseykovalev',
+    value: 'AiDevStefan',
+    href: 'https://github.com/AiDevStefan',
     icon: 'github',
   },
   {
-    label: 'Telegram',
-    href: 'https://t.me/aleksey_kovalev',
-    handle: 't.me/aleksey_kovalev',
-    icon: 'telegram',
+    label: 'MAX',
+    value: '+7 903 446-62-02',
+    href: 'https://max.ru/u/+79034466202',
+    icon: 'max',
   },
   {
-    label: 'Email',
-    href: `mailto:${profile.email}`,
-    handle: profile.email,
-    icon: 'mail',
+    label: 'Telegram',
+    value: 't.me/AiDevStefan',
+    href: 'https://t.me/AiDevStefan',
+    icon: 'telegram',
   },
 ]

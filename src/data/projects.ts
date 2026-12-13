@@ -9,6 +9,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
     repoUrl: 'https://github.com/AiDevStefan/Portfolio',
     demoUrl: 'https://aidevstefan.vercel.app/',
+    image: '/portfolio-preview.jpg',
   },
   {
     title: '3D Avatar Scanner',
@@ -20,7 +21,7 @@ export const projects: Project[] = [
     demoUrl: 'https://3davatar-pied.vercel.app/',
     icon: 'ScanFace',
     accent: 'green',
-    video: '/avatar-demo.webm',
+    image: '/skynet-preview.jpg',
   },
   {
     title: 'Toptyzhka',
@@ -29,6 +30,7 @@ export const projects: Project[] = [
     note: 'Коммерческий проект',
     stack: ['TypeScript', 'React'],
     repoUrl: 'https://github.com/AiDevStefan/toptyzhka',
+    image: '/toptyzhka-preview.jpg',
   },
   {
     title: 'New Dashboard',
@@ -36,6 +38,7 @@ export const projects: Project[] = [
     note: 'Pet-проект',
     stack: ['JavaScript', 'React'],
     repoUrl: 'https://github.com/AiDevStefan/new-dashboard',
+    image: '/dashboard-preview.jpg',
   },
   {
     title: 'Datatasted',
@@ -43,5 +46,6 @@ export const projects: Project[] = [
     note: 'Pet-проект',
     stack: ['JavaScript'],
     repoUrl: 'https://github.com/AiDevStefan/Datatasted',
+    image: '/datatasted-preview.jpg',
   },
 ]

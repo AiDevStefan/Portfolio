@@ -1,6 +1,7 @@
 ﻿import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { navigation, profile } from '../data/profile'
+import { navigation, profile, socials } from '../data/profile'
+import { BrandIcon } from './BrandIcon'
 import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
@@ -13,7 +14,7 @@ export default function Header() {
           {profile.name}
         </a>
 
-        <nav aria-label="РћСЃРЅРѕРІРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Основная навигация" className="hidden items-center gap-6 md:flex">
           {navigation.map((item) => (
             <a
               key={item.id}
@@ -26,13 +27,30 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-1 sm:flex">
+            {socials.map((social) => {
+              const external = social.href.startsWith('http')
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  aria-label={social.label}
+                  className="inline-flex size-9 items-center justify-center rounded-md text-[#95A1F9] transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[#AAB4FF]"
+                >
+                  <BrandIcon name={social.icon} className="size-5" />
+                </a>
+              )
+            })}
+          </div>
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Р—Р°РєСЂС‹С‚СЊ РјРµРЅСЋ' : 'РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ'}
+            aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
             className="inline-flex size-9 items-center justify-center rounded-md border border-[var(--line)] text-[var(--fg-muted)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--fg)] md:hidden dark:border-[var(--line)] dark:text-[var(--fg-muted)] dark:hover:bg-[var(--bg-surface-2)] dark:hover:text-[var(--fg)]"
           >
             {open ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
@@ -43,7 +61,7 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-nav"
-          aria-label="РњРѕР±РёР»СЊРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ"
+          aria-label="Мобильная навигация"
           className="border-t border-[var(--line)] px-5 py-4 md:hidden dark:border-[var(--line)]"
         >
           <div className="mx-auto flex max-w-5xl flex-col gap-3">
@@ -57,10 +75,26 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            <div className="mt-2 flex items-center gap-3 border-t border-[var(--line)] pt-3">
+              {socials.map((social) => {
+                const external = social.href.startsWith('http')
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    aria-label={social.label}
+                    className="inline-flex text-[#95A1F9] transition-colors hover:text-[#AAB4FF]"
+                  >
+                    <BrandIcon name={social.icon} className="size-5" />
+                  </a>
+                )
+              })}
+            </div>
           </div>
         </nav>
       )}
     </header>
   )
 }
-

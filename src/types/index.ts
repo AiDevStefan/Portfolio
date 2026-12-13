@@ -2,9 +2,9 @@
 
 export interface SocialLink {
   label: string
+  value: string
   href: string
-  handle: string
-  icon: 'github' | 'telegram' | 'mail'
+  icon: 'mail' | 'github' | 'max' | 'telegram'
 }
 
 export interface NavItem {
