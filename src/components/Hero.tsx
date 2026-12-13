@@ -35,32 +35,45 @@ export default function Hero() {
             className="block h-auto w-full overflow-visible"
             role="img"
             aria-label={profile.name}
-            initial={reduceMotion ? false : 'hidden'}
-            animate="visible"
           >
             <defs>
               <style>{`.hero-signature{font-family:'Orbitron',sans-serif;font-size:140px;font-weight:900;letter-spacing:0.04em;}`}</style>
+              <clipPath id="stefan-inner-stroke">
+                <text x="0" y="150" className="hero-signature">
+                  Stefan
+                </text>
+              </clipPath>
             </defs>
 
             <motion.text
               x="0"
               y="150"
               className="hero-signature"
+              fill="#FF5C00"
+              initial={reduceMotion ? false : { fillOpacity: 0 }}
+              animate={{ fillOpacity: 0.85 }}
+              transition={{ duration: 2, delay: 0.5, ease: 'easeInOut' }}
+            >
+              Stefan
+            </motion.text>
+
+            <motion.text
+              x="0"
+              y="150"
+              className="hero-signature"
+              fill="none"
               stroke="#FFFFFF"
-              strokeWidth="1"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray="1000"
-              variants={{
-                hidden: { strokeDashoffset: 1000, fill: 'rgba(255, 92, 0, 0)', strokeOpacity: 1 },
-                visible: { strokeDashoffset: 0, fill: 'rgba(255, 92, 0, 1)', strokeOpacity: 0 },
-              }}
+              clipPath="url(#stefan-inner-stroke)"
+              initial={reduceMotion ? false : { strokeDashoffset: 1000, strokeOpacity: 1 }}
+              animate={{ strokeDashoffset: 0, strokeOpacity: 0 }}
               transition={{
                 strokeDashoffset: { duration: 2, delay: 0.5, ease: 'easeInOut' },
-                fill: { duration: 2, delay: 0.5, ease: 'easeInOut' },
-                strokeOpacity: { duration: 0.35, delay: 2.4, ease: 'easeOut' },
+                strokeOpacity: { duration: 0.6, delay: 2.5, ease: 'easeOut' },
               }}
-              style={{ paintOrder: 'stroke fill' }}
             >
               Stefan
             </motion.text>
@@ -89,7 +102,7 @@ export default function Hero() {
           className="mt-8 flex flex-wrap items-center gap-3"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 2.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <a
             href="#projects"
@@ -109,4 +122,3 @@ export default function Hero() {
     </section>
   )
 }
-
