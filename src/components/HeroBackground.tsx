@@ -1,46 +1,35 @@
 ﻿import { useMemo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
-type Line = {
+type Wave = {
   id: number
   d: string
-  duration: number
-  delay: number
+  width: number
+  opacity: number
+  dur: number
+  offset: number
+  color: string
 }
 
 const VIEWBOX = 1000
-const ANGLE_BASES = [0, 45, 90, 135]
+const DASH = 2
+const GAP = 220
+const PATTERN = DASH + GAP
 
-function buildLine(index: number, total: number): Line {
-  const group = index % ANGLE_BASES.length
-  const position = Math.floor(index / ANGLE_BASES.length)
-  const perGroup = Math.ceil(total / ANGLE_BASES.length)
-
-  const angle = ((ANGLE_BASES[group] + (Math.random() - 0.5) * 24) * Math.PI) / 180
-  const ux = Math.cos(angle)
-  const uy = Math.sin(angle)
-  const nx = -uy
-  const ny = ux
-
-  const spread = 320
-  const offset = (position - (perGroup - 1) / 2) * spread + (Math.random() - 0.5) * 60
-  const half = 800
-  const amplitude = 45 + Math.random() * 70
-  const steps = 6
-
+function buildWave(index: number, total: number): Wave {
+  const baseY = 100 + (800 * index) / (total - 1)
+  const slope = (Math.random() - 0.5) * 220
+  const amplitude = 50 + Math.random() * 90
   const anchors: { x: number; y: number }[] = []
-  let wave = 0
+  let current = baseY + (Math.random() - 0.5) * 50
 
-  for (let step = 0; step <= steps; step += 1) {
-    if (step > 0) {
-      wave += (Math.random() - 0.5) * 2 * amplitude
-      wave = Math.max(-170, Math.min(170, wave))
-    }
-    const along = -half + (2 * half * step) / steps
-    anchors.push({
-      x: 500 + ux * along + nx * (offset + wave),
-      y: 500 + uy * along + ny * (offset + wave),
-    })
+  anchors.push({ x: -200, y: current })
+  const steps = 5
+  for (let step = 1; step <= steps; step += 1) {
+    const x = -200 + (1400 * step) / steps
+    current += slope / steps + (Math.random() - 0.5) * 2 * amplitude
+    current = Math.max(-20, Math.min(1020, current))
+    anchors.push({ x, y: current })
   }
 
   let d = `M ${anchors[0].x.toFixed(1)} ${anchors[0].y.toFixed(1)}`
@@ -59,49 +48,124 @@ function buildLine(index: number, total: number): Line {
   return {
     id: index,
     d,
-    duration: 10 + Math.random() * 5,
-    delay: Math.random() * 8,
+    width: 0.5 + Math.random(),
+    opacity: 0.08 + Math.random() * 0.07,
+    dur: 3 + Math.random() * 5,
+    offset: PATTERN * 7,
+    color: Math.random() > 0.5 ? '#FFFFFF' : '#B3BDFB',
   }
 }
 
 export default function HeroBackground() {
   const reduceMotion = useReducedMotion()
-  const lines = useMemo(() => Array.from({ length: 12 }, (_, i) => buildLine(i, 12)), [])
+  const waves = useMemo(() => Array.from({ length: 8 }, (_, i) => buildWave(i, 8)), [])
 
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <svg
-        width="100%"
-        height="100%"
-        viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
+      <motion.div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          width: '120vmax',
+          height: '120vmax',
+          marginLeft: '-60vmax',
+          marginTop: '-60vmax',
+        }}
+        animate={
+          reduceMotion
+            ? undefined
+            : { rotate: 360, scale: [0.95, 1.05, 0.95] }
+        }
+        transition={{
+          rotate: { duration: 120, repeat: Infinity, ease: 'linear' },
+          scale: { duration: 20, repeat: Infinity, ease: 'easeInOut' },
+        }}
       >
-        {lines.map((line) => (
-          <motion.path
-            key={line.id}
-            d={line.d}
-            fill="none"
-            stroke="#95A1F9"
-            strokeWidth="1"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            initial={reduceMotion ? false : { opacity: 0.05 }}
-            animate={reduceMotion ? { opacity: 0.1 } : { opacity: [0.05, 0.15] }}
-            transition={
-              reduceMotion
-                ? undefined
-                : {
-                    duration: line.duration,
-                    delay: line.delay,
-                    repeat: Infinity,
-                    repeatType: 'mirror',
-                    ease: 'easeInOut',
-                  }
-            }
-          />
-        ))}
-      </svg>
+        <svg
+          width="100%"
+          height="100%"
+          viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
+          preserveAspectRatio="xMidYMid slice"
+          className="h-full w-full"
+        >
+          {waves.map((wave) => (
+            <path
+              key={wave.id}
+              d={wave.d}
+              fill="none"
+              stroke="#95A1F9"
+              strokeWidth={wave.width}
+              strokeOpacity={wave.opacity}
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+
+          {!reduceMotion &&
+            waves.map((wave) => {
+              const seconds = wave.dur.toFixed(2)
+              return (
+                <g key={`pulse-${wave.id}`}>
+                  <path
+                    d={wave.d}
+                    fill="none"
+                    stroke="#95A1F9"
+                    strokeWidth="6"
+                    strokeOpacity="0.07"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray={`${DASH} ${GAP}`}
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      from="0"
+                      to={`-${wave.offset}`}
+                      dur={`${seconds}s`}
+                      repeatCount="indefinite"
+                    />
+                  </path>
+                  <path
+                    d={wave.d}
+                    fill="none"
+                    stroke="#95A1F9"
+                    strokeWidth="2.5"
+                    strokeOpacity="0.2"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray={`${DASH} ${GAP}`}
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      from="0"
+                      to={`-${wave.offset}`}
+                      dur={`${seconds}s`}
+                      repeatCount="indefinite"
+                    />
+                  </path>
+                  <path
+                    d={wave.d}
+                    fill="none"
+                    stroke={wave.color}
+                    strokeWidth="1.2"
+                    strokeOpacity="0.9"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray={`${DASH} ${GAP}`}
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      from="0"
+                      to={`-${wave.offset}`}
+                      dur={`${seconds}s`}
+                      repeatCount="indefinite"
+                    />
+                  </path>
+                </g>
+              )
+            })}
+        </svg>
+      </motion.div>
     </div>
   )
 }
