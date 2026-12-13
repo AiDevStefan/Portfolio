@@ -7,6 +7,7 @@ type Wave = {
   width: number
   opacity: number
   dur: number
+  begin: number
   offset: number
   color: string
 }
@@ -15,21 +16,38 @@ const VIEWBOX = 1000
 const DASH = 2
 const GAP = 220
 const PATTERN = DASH + GAP
+const ANGLE_BASES = [0, 45, 90, 135]
 
 function buildWave(index: number, total: number): Wave {
-  const baseY = 100 + (800 * index) / (total - 1)
-  const slope = (Math.random() - 0.5) * 220
-  const amplitude = 50 + Math.random() * 90
-  const anchors: { x: number; y: number }[] = []
-  let current = baseY + (Math.random() - 0.5) * 50
+  const group = index % ANGLE_BASES.length
+  const position = Math.floor(index / ANGLE_BASES.length)
+  const perGroup = Math.ceil(total / ANGLE_BASES.length)
 
-  anchors.push({ x: -200, y: current })
-  const steps = 5
-  for (let step = 1; step <= steps; step += 1) {
-    const x = -200 + (1400 * step) / steps
-    current += slope / steps + (Math.random() - 0.5) * 2 * amplitude
-    current = Math.max(-20, Math.min(1020, current))
-    anchors.push({ x, y: current })
+  const angle = ((ANGLE_BASES[group] + (Math.random() - 0.5) * 24) * Math.PI) / 180
+  const ux = Math.cos(angle)
+  const uy = Math.sin(angle)
+  const nx = -uy
+  const ny = ux
+
+  const spread = 320
+  const offset = (position - (perGroup - 1) / 2) * spread + (Math.random() - 0.5) * 60
+  const half = 800
+  const amplitude = 45 + Math.random() * 70
+  const steps = 6
+
+  const anchors: { x: number; y: number }[] = []
+  let wave = 0
+
+  for (let step = 0; step <= steps; step += 1) {
+    if (step > 0) {
+      wave += (Math.random() - 0.5) * 2 * amplitude
+      wave = Math.max(-170, Math.min(170, wave))
+    }
+    const along = -half + (2 * half * step) / steps
+    anchors.push({
+      x: 500 + ux * along + nx * (offset + wave),
+      y: 500 + uy * along + ny * (offset + wave),
+    })
   }
 
   let d = `M ${anchors[0].x.toFixed(1)} ${anchors[0].y.toFixed(1)}`
@@ -45,12 +63,15 @@ function buildWave(index: number, total: number): Wave {
     d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
   }
 
+  const dur = 15 + Math.random() * 10
+
   return {
     id: index,
     d,
     width: 0.5 + Math.random(),
-    opacity: 0.08 + Math.random() * 0.07,
-    dur: 8 + Math.random() * 7,
+    opacity: 0.05 + Math.random() * 0.03,
+    dur,
+    begin: -Math.random() * dur,
     offset: PATTERN * 7,
     color: Math.random() > 0.5 ? '#FFFFFF' : '#B3BDFB',
   }
@@ -78,7 +99,7 @@ export default function HeroBackground() {
             : { rotate: 360, scale: [0.95, 1.05, 0.95] }
         }
         transition={{
-          rotate: { duration: 200, repeat: Infinity, ease: 'linear' },
+          rotate: { duration: 280, repeat: Infinity, ease: 'linear' },
           scale: { duration: 30, repeat: Infinity, ease: 'easeInOut' },
         }}
       >
@@ -105,8 +126,17 @@ export default function HeroBackground() {
           {!reduceMotion &&
             waves.map((wave) => {
               const seconds = wave.dur.toFixed(2)
+              const begin = wave.begin.toFixed(2)
               return (
-                <g key={`pulse-${wave.id}`}>
+                <g key={`pulse-${wave.id}`} opacity="0">
+                  <animate
+                    attributeName="opacity"
+                    values="0;0.8;0.8;0"
+                    keyTimes="0;0.3;0.7;1"
+                    dur={`${seconds}s`}
+                    begin={`${begin}s`}
+                    repeatCount="indefinite"
+                  />
                   <path
                     d={wave.d}
                     fill="none"
@@ -122,6 +152,7 @@ export default function HeroBackground() {
                       from="0"
                       to={`-${wave.offset}`}
                       dur={`${seconds}s`}
+                      begin={`${begin}s`}
                       repeatCount="indefinite"
                     />
                   </path>
@@ -140,6 +171,7 @@ export default function HeroBackground() {
                       from="0"
                       to={`-${wave.offset}`}
                       dur={`${seconds}s`}
+                      begin={`${begin}s`}
                       repeatCount="indefinite"
                     />
                   </path>
@@ -158,6 +190,7 @@ export default function HeroBackground() {
                       from="0"
                       to={`-${wave.offset}`}
                       dur={`${seconds}s`}
+                      begin={`${begin}s`}
                       repeatCount="indefinite"
                     />
                   </path>
