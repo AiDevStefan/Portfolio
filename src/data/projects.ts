@@ -11,11 +11,16 @@ export const projects: Project[] = [
     demoUrl: 'https://portfolio-rouge-theta-d4e7p5sc41.vercel.app/',
   },
   {
-    title: 'Skynet Avatar',
-    description: 'Генератор аватарок (или интерфейс для работы с аватарами).',
-    note: 'Pet-проект',
-    stack: ['JavaScript', 'React'],
+    title: '3D Avatar Scanner',
+    description:
+      'Интерактивный 3D-сканер аватара в стиле терминатора. Визуализация точечного облака (point cloud), матричные эффекты и интерактивный интерфейс.',
+    note: 'Пет-проект',
+    stack: ['React', 'Three.js', 'WebGL', 'Tailwind CSS'],
     repoUrl: 'https://github.com/AiDevStefan/skynet-avatar',
+    demoUrl: 'https://3davatar-pied.vercel.app/',
+    icon: 'ScanFace',
+    accent: 'green',
+    video: '/avatar-demo.webm',
   },
   {
     title: 'Toptyzhka',

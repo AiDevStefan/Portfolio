@@ -12,6 +12,10 @@ export interface NavItem {
   label: string
 }
 
+export type ProjectIconName = 'ScanFace' | 'Braces' | 'Atom' | 'FileCode2' | 'Terminal' | 'Binary'
+
+export type ProjectAccent = 'green' | 'blue' | 'amber' | 'violet' | 'rose' | 'neutral'
+
 export interface Project {
   title: string
   description: string
@@ -19,6 +23,10 @@ export interface Project {
   stack: string[]
   repoUrl: string
   demoUrl?: string | null
+  icon?: ProjectIconName
+  accent?: ProjectAccent
+  image?: string
+  video?: string
 }
 
 export interface SkillGroup {
