@@ -97,12 +97,12 @@ export default function HeroBackground() {
                 <motion.path
                   d={d}
                   fill="none"
-                  stroke="#FF5C00"
+                  stroke="#95A1F9"
                   strokeWidth="1"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                   initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.15 }}
+                  animate={{ pathLength: 1, opacity: 0.18 }}
                   transition={{ duration: 1.5, delay: drawDelay, ease: 'easeInOut' }}
                 />
               </motion.g>
@@ -137,16 +137,17 @@ export default function HeroBackground() {
                 <motion.path
                   d={d}
                   fill="none"
-                  stroke="rgba(255,92,0,0.45)"
-                  strokeWidth="0.8"
+                  stroke="#B3BDFB"
+                  strokeWidth="1"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
-                  strokeDasharray="10 340"
+                  strokeDasharray="12 320"
+                  style={{ filter: 'drop-shadow(0 0 4px rgba(149,161,249,0.75))' }}
                   initial={reduceMotion ? false : { strokeDashoffset: 0, opacity: 0 }}
                   animate={
                     reduceMotion
-                      ? { strokeDashoffset: 0, opacity: 0.18 }
-                      : { strokeDashoffset: [0, -360], opacity: [0, 0.12, 0.35, 0.16] }
+                      ? { strokeDashoffset: 0, opacity: 0.45 }
+                      : { strokeDashoffset: [0, -360], opacity: [0, 0.35, 0.7, 0.4] }
                   }
                   transition={{
                     strokeDashoffset: { duration: 12 + index * 0.8, delay: 4.2 + drawDelay * 0.3, repeat: Infinity, ease: 'linear' },
@@ -171,8 +172,8 @@ export default function HeroBackground() {
               initial={reduceMotion ? false : { opacity: 0, pathLength: 0.15 }}
               animate={
                 reduceMotion
-                  ? { opacity: 0.08, pathLength: 1 }
-                  : { opacity: [0, 0.09, 0.09, 0], pathLength: [0.2, 1, 1, 1] }
+                  ? { opacity: 0.09, pathLength: 1 }
+                  : { opacity: [0, 0.1, 0.1, 0], pathLength: [0.2, 1, 1, 1] }
               }
               transition={{
                 duration: trace.visible + 1.2,
