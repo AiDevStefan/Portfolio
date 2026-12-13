@@ -85,13 +85,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       whileHover={reduceMotion ? undefined : { y: -4 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.45, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[#E5E5E5] bg-white p-5 transition-[box-shadow,border-color,background-color,transform] duration-300 hover:border-neutral-300 hover:shadow-lg hover:shadow-neutral-200/60 dark:border-[#27272A] dark:bg-[#09090B] dark:hover:border-neutral-600 dark:hover:shadow-black/20"
+      className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[var(--line)] bg-white p-5 transition-[box-shadow,border-color,background-color,transform] duration-300 hover:border-neutral-300 hover:shadow-lg hover:shadow-neutral-200/60 dark:border-[var(--line)] dark:bg-[var(--bg)] dark:hover:border-neutral-600 dark:hover:shadow-black/20"
     >
       <a href={primaryHref} target="_blank" rel="noopener noreferrer" aria-label={primaryLabel} className="absolute inset-0 z-0 rounded-lg">
         <span className="sr-only">{primaryLabel}</span>
       </a>
 
-      <div className="pointer-events-none relative overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F5F5F5] dark:border-[#27272A] dark:bg-[#111113]">
+      <div className="pointer-events-none relative overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)] dark:border-[var(--line)] dark:bg-[var(--bg-surface-2)]">
         <div className="relative aspect-[16/9]">
           {project.video ? (
             <>
@@ -203,35 +203,35 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
       <div className="mt-5 flex items-start justify-between gap-4">
         <div className="min-w-0 pr-2">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#737373] dark:text-[#71717A]">{project.note}</p>
-          <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111] dark:text-[#EDEDED]">{project.title}</h3>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--fg-subtle)] dark:text-[var(--fg-subtle)]">{project.note}</p>
+          <h3 className="mt-3 text-lg font-semibold tracking-tight text-[var(--fg)] dark:text-[var(--fg)]">{project.title}</h3>
         </div>
         <span
-          className="mt-3 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] text-[#737373] opacity-30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-neutral-300 group-hover:text-[#111111] group-hover:opacity-100 dark:border-[#27272A] dark:text-[#71717A] dark:group-hover:border-neutral-600 dark:group-hover:text-[#EDEDED]"
+          className="mt-3 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[var(--line)] text-[var(--fg-subtle)] opacity-30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-neutral-300 group-hover:text-[var(--fg)] group-hover:opacity-100 dark:border-[var(--line)] dark:text-[var(--fg-subtle)] dark:group-hover:border-neutral-600 dark:group-hover:text-[var(--fg)]"
           aria-hidden="true"
         >
           <ArrowUpRight className="size-4" />
         </span>
       </div>
 
-      <p className="mt-3 text-sm leading-6 text-[#525252] dark:text-[#A1A1AA]">{project.description}</p>
+      <p className="mt-3 text-sm leading-6 text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">{project.description}</p>
 
       <ul className="mt-5 flex flex-wrap gap-2" aria-label="Стек проекта">
         {project.stack.map((item) => (
-          <li key={item} className="rounded-md border border-[#E5E5E5] px-2 py-1 text-xs text-[#525252] dark:border-[#27272A] dark:text-[#A1A1AA]">
+          <li key={item} className="rounded-md border border-[var(--line)] px-2 py-1 text-xs text-[var(--fg-muted)] dark:border-[var(--line)] dark:text-[var(--fg-muted)]">
             {item}
           </li>
         ))}
       </ul>
 
-      <div className="relative z-10 mt-6 flex items-center gap-4 border-t border-[#E5E5E5] pt-4 text-sm dark:border-[#27272A]">
+      <div className="relative z-10 mt-6 flex items-center gap-4 border-t border-[var(--line)] pt-4 text-sm dark:border-[var(--line)]">
         {repoUrl && (
           <a
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Открыть репозиторий проекта ${project.title} на GitHub`}
-            className="inline-flex items-center gap-2 text-[#525252] transition-colors hover:text-[#111111] hover:underline underline-offset-4 dark:text-[#A1A1AA] dark:hover:text-[#EDEDED]"
+            className="inline-flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)] hover:underline underline-offset-4 dark:text-[var(--fg-muted)] dark:hover:text-[var(--fg)]"
           >
             <BrandIcon name="github" className="size-4" />
             GitHub
@@ -243,7 +243,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Открыть демо проекта ${project.title}`}
-            className="inline-flex items-center gap-2 text-[#525252] transition-colors hover:text-[#111111] hover:underline underline-offset-4 dark:text-[#A1A1AA] dark:hover:text-[#EDEDED]"
+            className="inline-flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)] hover:underline underline-offset-4 dark:text-[var(--fg-muted)] dark:hover:text-[var(--fg)]"
           >
             Демо
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -253,3 +253,5 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     </motion.article>
   )
 }
+
+

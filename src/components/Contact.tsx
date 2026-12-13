@@ -10,15 +10,15 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <Reveal>
-              <p className="text-sm font-medium text-[#525252] dark:text-[#A1A1AA]">Контакты</p>
+              <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Контакты</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 id="contact-title" className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl dark:text-[#EDEDED]">
+              <h2 id="contact-title" className="mt-3 text-3xl font-semibold tracking-tight text-[var(--fg)] sm:text-4xl dark:text-[var(--fg)]">
                 Связаться
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-4 max-w-md text-base leading-7 text-[#525252] dark:text-[#A1A1AA]">
+              <p className="mt-4 max-w-md text-base leading-7 text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">
                 Открыт к стажировке, junior-позициям и совместным проектам. Можно написать в Telegram или на почту.
               </p>
             </Reveal>
@@ -32,18 +32,18 @@ export default function Contact() {
                       href={social.href}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noreferrer' : undefined}
-                      className="group flex items-center justify-between gap-4 border-b border-[#E5E5E5] py-3 dark:border-[#27272A]"
+                      className="group flex items-center justify-between gap-4 border-b border-[var(--line)] py-3 dark:border-[var(--line)]"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="text-[#737373] dark:text-[#71717A]">
+                        <span className="text-[var(--fg-subtle)] dark:text-[var(--fg-subtle)]">
                           <BrandIcon name={social.icon} className="size-4" />
                         </span>
                         <span>
-                          <span className="block text-sm font-medium text-[#111111] dark:text-[#EDEDED]">{social.label}</span>
-                          <span className="block text-sm text-[#525252] dark:text-[#A1A1AA]">{social.handle}</span>
+                          <span className="block text-sm font-medium text-[var(--fg)] dark:text-[var(--fg)]">{social.label}</span>
+                          <span className="block text-sm text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">{social.handle}</span>
                         </span>
                       </span>
-                      <ArrowUpRight className="size-4 text-[#737373] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#2563EB] dark:text-[#71717A] dark:group-hover:text-[#3B82F6]" aria-hidden="true" />
+                      <ArrowUpRight className="size-4 text-[var(--fg-subtle)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] dark:text-[var(--fg-subtle)] dark:group-hover:text-[var(--accent)]" aria-hidden="true" />
                     </a>
                   </Reveal>
                 )
@@ -52,7 +52,7 @@ export default function Contact() {
           </div>
 
           <Reveal delay={0.12}>
-            <div className="rounded-lg border border-[#E5E5E5] bg-white p-6 dark:border-[#27272A] dark:bg-[#09090B]">
+            <div className="rounded-lg border border-[var(--line)] bg-white p-6 dark:border-[var(--line)] dark:bg-[var(--bg)]">
               <form
                 action={`mailto:${profile.email}`}
                 method="post"
@@ -60,7 +60,7 @@ export default function Contact() {
                 className="space-y-4"
               >
                 <div>
-                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-[#111111] dark:text-[#EDEDED]">
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-[var(--fg)] dark:text-[var(--fg)]">
                     Имя
                   </label>
                   <input
@@ -68,12 +68,12 @@ export default function Contact() {
                     name="name"
                     type="text"
                     autoComplete="name"
-                    className="w-full rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#EDEDED] dark:placeholder:text-[#71717A]"
+                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] dark:border-[var(--line)] dark:bg-[var(--bg-surface-2)] dark:text-[var(--fg)] dark:placeholder:text-[var(--fg-subtle)]"
                     placeholder="Ваше имя"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#111111] dark:text-[#EDEDED]">
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-[var(--fg)] dark:text-[var(--fg)]">
                     Email
                   </label>
                   <input
@@ -81,25 +81,25 @@ export default function Contact() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    className="w-full rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#EDEDED] dark:placeholder:text-[#71717A]"
+                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] dark:border-[var(--line)] dark:bg-[var(--bg-surface-2)] dark:text-[var(--fg)] dark:placeholder:text-[var(--fg-subtle)]"
                     placeholder="name@example.com"
                   />
                 </div>
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-[#111111] dark:text-[#EDEDED]">
+                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-[var(--fg)] dark:text-[var(--fg)]">
                     Сообщение
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
-                    className="w-full rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#111111] placeholder:text-[#A3A3A3] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#EDEDED] dark:placeholder:text-[#71717A]"
+                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] dark:border-[var(--line)] dark:bg-[var(--bg-surface-2)] dark:text-[var(--fg)] dark:placeholder:text-[var(--fg-subtle)]"
                     placeholder="Коротко опишите задачу или вопрос"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center rounded-md bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D4ED8]"
+                  className="inline-flex items-center rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--accent-hover)]"
                 >
                   Отправить письмо
                 </button>
@@ -111,3 +111,4 @@ export default function Contact() {
     </section>
   )
 }
+

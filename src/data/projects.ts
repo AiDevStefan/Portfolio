@@ -8,7 +8,7 @@ export const projects: Project[] = [
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
     repoUrl: 'https://github.com/AiDevStefan/Portfolio',
-    demoUrl: 'https://portfolio-rouge-theta-d4e7p5sc41.vercel.app/',
+    demoUrl: 'https://aidevstefan.vercel.app/',
   },
   {
     title: '3D Avatar Scanner',
