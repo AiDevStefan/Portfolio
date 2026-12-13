@@ -26,8 +26,8 @@ export default function Hero() {
         <div className="relative mt-6 w-full max-w-3xl">
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[2%] top-1/2 -z-10 h-44 w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,92,0,0.95)_0%,rgba(255,92,0,0.35)_35%,transparent_72%)] blur-3xl sm:h-64"
-            animate={reduceMotion ? undefined : { scale: [0.92, 1.1, 0.92], opacity: [0.25, 0.3, 0.25] }}
+            className="pointer-events-none absolute left-[2%] top-1/2 -z-10 h-44 w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(149,161,249,0.95)_0%,rgba(149,161,249,0.35)_35%,transparent_72%)] blur-3xl sm:h-64"
+            animate={reduceMotion ? undefined : { scale: [0.92, 1.1, 0.92], opacity: [0.22, 0.28, 0.22] }}
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.svg
@@ -49,7 +49,7 @@ export default function Hero() {
               x="0"
               y="150"
               className="hero-signature"
-              fill="#FF5C00"
+              fill="#95A1F9"
               initial={reduceMotion ? false : { fillOpacity: 0 }}
               animate={{ fillOpacity: 0.85 }}
               transition={{ duration: 2, delay: 0.5, ease: 'easeInOut' }}
@@ -106,14 +106,14 @@ export default function Hero() {
         >
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-md bg-[#95A1F9] px-4 py-2.5 text-sm font-medium text-[#11131A] transition-colors hover:bg-[#AAB4FF]"
+            className="inline-flex items-center gap-2 rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
           >
             Смотреть проекты
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center rounded-md border border-[#95A1F9] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:bg-[#95A1F9]/10 hover:text-[#C7CFFF]"
+            className="inline-flex items-center rounded-md border border-[#FF5C00] bg-transparent px-4 py-2.5 text-sm font-medium text-[#FF5C00] transition-colors hover:bg-[#FF5C00] hover:text-[#000000]"
           >
             Связаться
           </a>
