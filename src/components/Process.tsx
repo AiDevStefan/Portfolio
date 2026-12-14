@@ -18,15 +18,17 @@ export default function Process() {
 
         <Reveal className="mt-10 max-w-3xl" delay={0.1}>
           <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-surface)] p-6 sm:p-8">
-            <div className="flex items-center gap-4">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-[var(--line)] text-[var(--fg-muted)]">
+            <div className="flex items-start gap-4">
+              <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-[var(--line)] text-[var(--fg-muted)]">
                 <Sparkles className="size-4" aria-hidden="true" />
               </span>
-              <p className="text-lg font-semibold text-[var(--fg)]">AI-assisted development</p>
+              <div>
+                <p className="text-lg font-semibold leading-7 text-[var(--fg)]">AI-assisted development</p>
+                <p className="mt-3 text-sm leading-7 text-[var(--fg-muted)] sm:text-[15px] sm:leading-7">
+                  Использую AI-assisted development (вайб-кодинг). Проектирую архитектуру и контролирую качество, а рутинный код генерирую через LLM (OpenCode, Claude). Это ускоряет переход от идеи к прототипу без потери в типизации.
+                </p>
+              </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
-              Использую AI-assisted development (вайб-кодинг). Проектирую архитектуру и контролирую качество, а рутинный код генерирую через LLM (OpenCode, Claude). Это ускоряет переход от идеи к прототипу без потери в типизации.
-            </p>
           </div>
         </Reveal>
       </div>

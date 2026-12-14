@@ -5,7 +5,7 @@ import Reveal from './Reveal'
 export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="border-b border-[var(--line)] dark:border-[var(--line)]">
-      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6">
+      <div className="mx-auto max-w-5xl px-5 pb-20 pt-14 sm:px-6 sm:pt-16">
         <div className="max-w-2xl">
           <Reveal>
             <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Проекты</p>
@@ -22,7 +22,7 @@ export default function Projects() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

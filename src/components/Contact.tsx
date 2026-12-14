@@ -68,7 +68,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     autoComplete="name"
-                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)]"
+                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
                     placeholder="Ваше имя"
                   />
                 </div>
@@ -81,7 +81,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)]"
+                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
                     placeholder="name@example.com"
                   />
                 </div>
@@ -93,15 +93,15 @@ export default function Contact() {
                     id="message"
                     name="message"
                     rows={5}
-                    className="w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)]"
+                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
                     placeholder="Коротко опишите задачу или вопрос"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+                  className="inline-flex items-center rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33] focus-visible:outline-[#FF5C00]"
                 >
-                  Отправить письмо
+                  Отправить
                 </button>
               </form>
             </div>
@@ -111,5 +111,3 @@ export default function Contact() {
     </section>
   )
 }
-
-

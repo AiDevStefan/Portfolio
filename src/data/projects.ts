@@ -8,7 +8,7 @@ export const projects: Project[] = [
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
     repoUrl: 'https://github.com/AiDevStefan/Portfolio',
-    demoUrl: 'https://aidevstefan.vercel.app/',
+    demoUrl: 'https://portfolio-rouge-theta-d4e7p5sc41.vercel.app/',
     image: '/portfolio-preview.jpg',
   },
   {
@@ -21,7 +21,7 @@ export const projects: Project[] = [
     demoUrl: 'https://3davatar-pied.vercel.app/',
     icon: 'ScanFace',
     accent: 'green',
-    image: '/skynet-preview.jpg',
+    image: '/avatar-preview.jpg',
   },
   {
     title: 'Toptyzhka',

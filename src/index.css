@@ -80,6 +80,24 @@
     min-height: 100vh;
   }
 
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #040404;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #95a1f9;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aab3ff;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -109,4 +127,3 @@
 .skip-link:focus {
   transform: translateY(0);
 }
-

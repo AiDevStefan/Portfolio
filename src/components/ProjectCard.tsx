@@ -1,5 +1,6 @@
 ﻿import { ArrowUpRight, Atom, Binary, Braces, FileCode2, ScanFace, Terminal } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
 import { BrandIcon } from './BrandIcon'
 import type { Project, ProjectAccent, ProjectIconName } from '../types'
 
@@ -71,12 +72,14 @@ function hasValidUrl(url?: string | null): url is string {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const reduceMotion = useReducedMotion()
+  const [imgFailed, setImgFailed] = useState(false)
   const demoUrl = hasValidUrl(project.demoUrl) ? project.demoUrl : null
   const repoUrl = hasValidUrl(project.repoUrl) ? project.repoUrl : null
   const primaryHref = demoUrl ?? repoUrl ?? '#'
   const primaryLabel = demoUrl ? `Открыть демо проекта ${project.title}` : `Открыть репозиторий проекта ${project.title} на GitHub`
   const theme = getPreviewTheme(project, index)
   const PreviewIcon = theme.Icon
+  const showImage = Boolean(project.image) && !imgFailed
 
   return (
     <motion.article
@@ -93,12 +96,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
       <div className="pointer-events-none relative overflow-hidden rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)]">
         <div className="relative aspect-[16/9]">
-          {project.image ? (
+          {showImage ? (
             <>
               <img
                 src={project.image}
                 alt={`Превью проекта ${project.title}`}
                 loading="lazy"
+                onError={() => setImgFailed(true)}
                 className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" aria-hidden="true" />
