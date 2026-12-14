@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     title: 'Portfolio',
     description:
-      'Мое личное портфолио. Строгий дизайн, поддержка темной и светлой темы, плавные анимации.',
+      'Моё личное портфолио. Строгий дизайн, поддержка темной и светлой темы, плавные анимации.',
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
     repoUrl: 'https://github.com/AiDevStefan/Portfolio',
@@ -30,6 +30,7 @@ export const projects: Project[] = [
     note: 'Коммерческий проект',
     stack: ['TypeScript', 'React'],
     repoUrl: 'https://github.com/AiDevStefan/toptyzhka',
+    demoUrl: 'https://toptyzhka.vercel.app/',
     image: '/toptyzhka-preview.jpg',
   },
   {
