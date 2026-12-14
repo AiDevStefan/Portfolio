@@ -6,7 +6,7 @@ import Reveal from './Reveal'
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title">
-      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6">
+      <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <Reveal>

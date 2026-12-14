@@ -13,7 +13,7 @@ export default function Hero() {
         <div className="absolute inset-0 opacity-[0.04] [background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/%3E%3C/svg%3E')]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-5 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-20">
+      <div className="relative z-10 mx-auto max-w-5xl px-6 pb-20 pt-16 md:px-12 sm:pb-28 sm:pt-20">
         <motion.p
           className="text-sm font-medium text-[var(--fg-muted)]"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}

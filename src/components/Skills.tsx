@@ -7,14 +7,14 @@ const icons = [Code2, Layers3, Wrench]
 export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="border-b border-[var(--line)] dark:border-[var(--line)]">
-      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-6">
+      <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
         <div className="max-w-2xl">
           <Reveal>
-            <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Навыки</p>
+            <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Стек</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="skills-title" className="mt-3 text-3xl font-semibold tracking-tight text-[var(--fg)] sm:text-4xl dark:text-[var(--fg)]">
-              Стек технологий
+              Чем пользуюсь
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -53,4 +53,3 @@ export default function Skills() {
     </section>
   )
 }
-

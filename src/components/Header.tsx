@@ -9,7 +9,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]/90 backdrop-blur dark:border-[var(--line)] dark:bg-[var(--bg)]/90">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 md:px-12">
         <a href="#top" className="text-sm font-semibold tracking-tight text-[var(--fg)] dark:text-[var(--fg)]">
           {profile.name}
         </a>
@@ -62,7 +62,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Мобильная навигация"
-          className="border-t border-[var(--line)] px-5 py-4 md:hidden dark:border-[var(--line)]"
+          className="border-t border-[var(--line)] px-6 py-4 md:hidden dark:border-[var(--line)]"
         >
           <div className="mx-auto flex max-w-5xl flex-col gap-3">
             {navigation.map((item) => (
