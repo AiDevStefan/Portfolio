@@ -56,7 +56,7 @@ export const projects: Project[] = [
     note: 'Pet-?????? / Demo',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand'],
     repoUrl: 'https://github.com/AiDevStefan/Escoot',
-    demoUrl: 'https://escoot.vercel.app/',
+    demoUrl: 'https://escoot-indol.vercel.app/',
     icon: 'Braces',
     accent: 'blue',
   }
