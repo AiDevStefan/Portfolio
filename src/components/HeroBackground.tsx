@@ -50,7 +50,7 @@ function buildWave(index: number, total: number): Wave {
     d,
     width: 0.5 + Math.random(),
     opacity: 0.05 + Math.random() * 0.03,
-    dur: 9 + Math.random() * 12,
+    dur: 18 + Math.random() * 18,
     offset: PATTERN * 7,
     color: Math.random() > 0.5 ? '#FFFFFF' : '#B3BDFB',
   }
@@ -112,7 +112,7 @@ export default function HeroBackground() {
                     fill="none"
                     stroke="#95A1F9"
                     strokeWidth="6"
-                    strokeOpacity="0.07"
+                    strokeOpacity="0.02"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                     strokeDasharray={`${DASH} ${GAP}`}
@@ -130,7 +130,7 @@ export default function HeroBackground() {
                     fill="none"
                     stroke="#95A1F9"
                     strokeWidth="2.5"
-                    strokeOpacity="0.2"
+                    strokeOpacity="0.08"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                     strokeDasharray={`${DASH} ${GAP}`}
@@ -148,7 +148,7 @@ export default function HeroBackground() {
                     fill="none"
                     stroke={wave.color}
                     strokeWidth="1.2"
-                    strokeOpacity="0.9"
+                    strokeOpacity="0.35"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                     strokeDasharray={`${DASH} ${GAP}`}
