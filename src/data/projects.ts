@@ -1,4 +1,4 @@
-﻿import type { Project } from '../types'
+import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
@@ -57,7 +57,10 @@ export const projects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand'],
     repoUrl: 'https://github.com/AiDevStefan/Escoot',
     demoUrl: 'https://escoot-indol.vercel.app/',
+    image: '/escoot-preview.jpg',
     icon: 'Braces',
     accent: 'blue',
   }
 ]
+
+
