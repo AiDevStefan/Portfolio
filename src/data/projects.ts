@@ -60,6 +60,17 @@ export const projects: Project[] = [
     image: '/escoot-preview.jpg',
     icon: 'Braces',
     accent: 'blue',
+  },
+  {
+    title: 'RAG Chatbot',
+    description:
+      'AI-ассистент по документам: загрузка PDF и веб-страниц, эмбеддинги all-MiniLM-L6-v2 (transformers.js, 384 измерения), косинусный поиск и ответы с источниками через GigaChat API. Локальное JSON-хранилище или Supabase pgvector.',
+    note: 'Pet-проект / AI Demo',
+    stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'transformers.js', 'GigaChat API', 'pgvector'],
+    repoUrl: 'https://github.com/AiDevStefan/rag-chatbot',
+    demoUrl: 'https://rag-chatbot-tau-six.vercel.app/',
+    icon: 'Binary',
+    accent: 'violet',
   }
 ]
 
