@@ -133,6 +133,26 @@
   transform: translateY(0);
 }
 
+@keyframes hero-grid-pan {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 26px 26px;
+  }
+}
+
+.hero-grid-pan {
+  animation: hero-grid-pan 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-pan {
+    animation: none;
+  }
+}
+
 @keyframes cursor-blink {
   0%,
   45% {

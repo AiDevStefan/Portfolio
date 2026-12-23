@@ -18,7 +18,7 @@ export default function Hero() {
           <h1 className="sr-only">{profile.name} — {profile.role}</h1>
 
           <motion.p
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--fg-muted)]"
+            className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--fg-muted)]"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}

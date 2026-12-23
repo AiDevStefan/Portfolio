@@ -20,14 +20,21 @@ export default function Skills() {
         />
 
         <Reveal delay={0.1}>
-          <div className="mt-10 rounded-lg border border-[var(--line)] bg-[var(--bg-surface)]">
+          <div className="mt-10">
             {skillGroups.map((group, index) => {
               const Icon = groupIcons[index] ?? Code2
+              const isFirst = index === 0
+              const isLast = index === skillGroups.length - 1
+              const rowSpacing = isFirst
+                ? 'pb-7 sm:pb-8'
+                : isLast
+                  ? 'border-t border-[var(--line)] pt-7 sm:pt-8'
+                  : 'border-t border-[var(--line)] py-7 sm:py-8'
 
               return (
                 <div
                   key={group.title}
-                  className="grid gap-4 border-t border-[var(--line)] p-6 first:border-t-0 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-8"
+                  className={`grid gap-4 sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:items-center sm:gap-8 ${rowSpacing}`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon className="size-4 text-[#FF5C00]" aria-hidden="true" />
@@ -38,11 +45,11 @@ export default function Skills() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="group/pill inline-flex items-center gap-2.5 py-1 font-mono text-sm text-[var(--fg)]"
+                        className="group/pill inline-flex items-center gap-3 py-1 font-mono text-sm text-[var(--fg)]"
                       >
                         <SkillIcon
                           name={item}
-                          className="size-7 shrink-0 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
+                          className="size-9 shrink-0 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
                         />
                         {item}
                       </li>
