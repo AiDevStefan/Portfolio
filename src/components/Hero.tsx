@@ -7,13 +7,13 @@ export default function Hero() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="top" className="relative overflow-hidden border-b border-[var(--line)]">
+    <section id="top" className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[var(--line)]">
       <HeroBackground />
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <div className="absolute inset-0 opacity-[0.04] [background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/%3E%3C/svg%3E')]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-6 pb-20 pt-16 md:px-12 sm:pb-28 sm:pt-20">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
         <motion.p
           className="text-sm font-medium text-[var(--fg-muted)]"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}

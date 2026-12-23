@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <title>Алексей Ковалёв — Frontend Developer</title>
+    <title>Стефан Шулятьев — Frontend-разработчик</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,6 +38,7 @@
       .item-meta { font-size: 8.5pt; color: #737373; white-space: nowrap; }
       .item-sub { margin-top: 2px; font-size: 8.8pt; color: #737373; }
       .item p { margin-top: 5px; font-size: 9.2pt; color: #404040; line-height: 1.6; }
+      .item a { color: #2563eb; text-decoration: none; }
       ul.plain { list-style: none; }
       ul.plain li { margin-bottom: 5px; font-size: 9.5pt; color: #404040; }
       .stack { margin-top: 4px; font-size: 8.6pt; color: #737373; }
@@ -51,17 +52,19 @@
   <body>
     <div class="page">
       <header>
-        <h1>Алексей Ковалёв</h1>
-        <p class="role">Frontend Developer</p>
+        <h1>Стефан Шулятьев</h1>
+        <p class="role">Frontend-разработчик · AI-assisted</p>
         <div class="contacts">
-          <span><a href="mailto:aleksey.kovalev.dev@gmail.com">aleksey.kovalev.dev@gmail.com</a></span>
-          <span><a href="https://t.me/aleksey_kovalev">t.me/aleksey_kovalev</a></span>
-          <span><a href="https://github.com/alekseykovalev">github.com/alekseykovalev</a></span>
+          <span><a href="mailto:1stefan@ro.ru">1stefan@ro.ru</a></span>
+          <span><a href="https://t.me/AiDevStefan">t.me/AiDevStefan</a></span>
+          <span><a href="https://github.com/AiDevStefan">github.com/AiDevStefan</a></span>
+          <span><a href="https://max.ru/u/+79034466202">MAX: +7 903 446-62-02</a></span>
           <span>Москва, удалённо</span>
         </div>
         <p class="summary">
-          Frontend-разработчик. Делаю интерфейсы на React и TypeScript, уделяю внимание
-          понятной структуре компонентов, аккуратной вёрстке и предсказуемому поведению UI.
+          Frontend-разработчик. Проектирую архитектуру и пишу интерфейсы на React и TypeScript,
+          используя AI-assisted development для ускорения разработки. Контролирую типизацию,
+          качество кода и доступность интерфейса.
         </p>
       </header>
 
@@ -72,47 +75,63 @@
 
             <div class="item">
               <div class="item-head">
-                <div class="item-title">Kanban Task Manager</div>
+                <div class="item-title">RAG Chatbot</div>
+                <div class="item-meta">Pet-проект / AI Demo</div>
+              </div>
+              <div class="item-sub">Next.js 15, TypeScript, transformers.js, GigaChat API, Supabase pgvector</div>
+              <p>
+                AI-ассистент по документам: загрузка PDF и веб-страниц, эмбеддинги all-MiniLM-L6-v2,
+                косинусный поиск и ответы с источниками. Защита от SSRF, rate limiting, таймауты LLM.
+                <a href="https://rag-chatbot-tau-six.vercel.app/">Демо</a>.
+              </p>
+            </div>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">New Dashboard — Pulse</div>
                 <div class="item-meta">Pet-проект</div>
               </div>
-              <div class="item-sub">React, TypeScript, Tailwind CSS, dnd-kit, localStorage</div>
-              <p>Канбан-доска для личных задач: колонки, карточки, drag-and-drop, сохранение состояния в браузере.</p>
+              <div class="item-sub">React, TypeScript, Recharts, Tailwind CSS, React Router</div>
+              <p>
+                Крипто- и погодная панель: живые курсы BTC/ETH/SOL (CoinGecko) и погода (Open-Meteo),
+                график цены, поиск по активам, аналитика портфеля и настройки.
+              </p>
             </div>
 
             <div class="item">
               <div class="item-head">
-                <div class="item-title">Portfolio Website</div>
+                <div class="item-title">Toptyzhka</div>
+                <div class="item-meta">Коммерческий проект</div>
+              </div>
+              <div class="item-sub">Next.js, TypeScript, Prisma, PostgreSQL, Tailwind CSS</div>
+              <p>
+                Сайт частного детского сада: страницы услуг, групп и новостей, онлайн-запись
+                с сохранением заявок в PostgreSQL, админ-панель и SEO-метаданные.
+                <a href="https://toptyzhka.vercel.app/">Демо</a>.
+              </p>
+            </div>
+
+            <div class="item">
+              <div class="item-head">
+                <div class="item-title">Portfolio</div>
                 <div class="item-meta">Pet-проект</div>
               </div>
-              <div class="item-sub">React, TypeScript, Vite, Tailwind CSS</div>
-              <p>Личный сайт-портфолио с проектами, стеком и контактами. Адаптивная вёрстка, светлая и тёмная тема.</p>
+              <div class="item-sub">React, TypeScript, Vite, Tailwind CSS, Framer Motion</div>
+              <p>
+                Личный сайт-портфолио: тёмная и светлая темы, анимации, адаптивная вёрстка,
+                SEO-метаданные и доступность.
+                <a href="https://portfolio-rouge-theta-d4e7p5sc41.vercel.app/">Демо</a>.
+              </p>
             </div>
 
-            <div class="item">
-              <div class="item-head">
-                <div class="item-title">Currency Converter</div>
-                <div class="item-meta">Учебный проект</div>
-              </div>
-              <div class="item-sub">React, TypeScript, REST API, CSS Modules</div>
-              <p>Конвертер валют с актуальными курсами, выбором валют и расчётом суммы без перезагрузки страницы.</p>
-            </div>
-
-            <div class="item">
-              <div class="item-head">
-                <div class="item-title">Notes App</div>
-                <div class="item-meta">Учебный проект</div>
-              </div>
-              <div class="item-sub">React, TypeScript, Vite, localStorage</div>
-              <p>Приложение для заметок: создание, редактирование, поиск и хранение данных в localStorage.</p>
-            </div>
           </section>
 
           <section>
             <h2>О подходе</h2>
             <ul class="plain">
-              <li>Понятные имена компонентов и предсказуемая структура.</li>
-              <li>Адаптивная вёрстка и базовая доступность интерфейса.</li>
-              <li>Аккуратная работа с состоянием и пользовательским вводом.</li>
+              <li>AI-assisted development: проектирую архитектуру и контролирую качество, рутину генерирую через LLM.</li>
+              <li>Доступные интерфейсы: семантика, клавиатурная навигация, контраст, тёмная и светлая темы.</li>
+              <li>Надёжность: валидация ввода, rate limiting, защита от SSRF, обработка ошибок.</li>
             </ul>
           </section>
         </div>
@@ -121,16 +140,20 @@
           <section>
             <h2>Стек</h2>
             <div class="small">
-              <strong>Languages</strong><br />
-              TypeScript, JavaScript, HTML, CSS
+              <strong>Языки</strong><br />
+              TypeScript, JavaScript, SQL, HTML, CSS
             </div>
             <div class="small" style="margin-top: 10px;">
-              <strong>Frameworks & Libraries</strong><br />
-              React, Next.js, Tailwind CSS, Zustand
+              <strong>Фреймворки и библиотеки</strong><br />
+              React, Next.js, Tailwind CSS, Zustand, Zod, React Hook Form, Framer Motion
             </div>
             <div class="small" style="margin-top: 10px;">
-              <strong>Tools</strong><br />
-              Git, Vite, Figma, ESLint
+              <strong>AI и данные</strong><br />
+              transformers.js, GigaChat API, Ollama, Supabase / pgvector, Prisma
+            </div>
+            <div class="small" style="margin-top: 10px;">
+              <strong>Инструменты</strong><br />
+              Git, Vite, Playwright, ESLint / Oxlint, Figma, Vercel
             </div>
           </section>
 
@@ -138,7 +161,7 @@
             <h2>Образование</h2>
             <div class="small">
               Самостоятельное изучение frontend-разработки
-              <div class="muted" style="margin-top: 4px;">React, TypeScript, современная вёрстка</div>
+              <div class="muted" style="margin-top: 4px;">Практика в pet- и коммерческих проектах, AI-assisted разработка</div>
             </div>
           </section>
 
@@ -153,7 +176,7 @@
       </div>
 
       <footer>
-        <span><a href="https://github.com/alekseykovalev">github.com/alekseykovalev</a></span>
+        <span><a href="https://github.com/AiDevStefan">github.com/AiDevStefan</a></span>
         <span>Обновлено в 2026 году</span>
       </footer>
     </div>

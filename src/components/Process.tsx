@@ -3,8 +3,8 @@ import Reveal from './Reveal'
 
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="border-b border-[var(--line)]">
-      <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
+    <section id="process" aria-labelledby="process-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)]">
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
         <div className="max-w-2xl">
           <Reveal>
             <p className="text-sm font-medium text-[var(--fg-muted)]">Процесс разработки</p>

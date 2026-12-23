@@ -25,7 +25,7 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(300)
 
-  for (const id of ['about', 'projects', 'skills', 'contact']) {
+  for (const id of ['projects', 'process', 'skills', 'contact']) {
     await page.locator(`#${id}`).waitFor()
   }
 

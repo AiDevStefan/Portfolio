@@ -4,8 +4,8 @@ import Reveal from './Reveal'
 
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="border-b border-[var(--line)] dark:border-[var(--line)]">
-      <div className="mx-auto max-w-5xl px-6 pb-20 pt-14 md:px-12 sm:pt-16">
+    <section id="projects" aria-labelledby="projects-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)] dark:border-[var(--line)]">
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
         <div className="max-w-2xl">
           <Reveal>
             <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Проекты</p>

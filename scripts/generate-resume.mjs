@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
-const outputPath = resolve('public/Resume-Aleksey-Kovalev.pdf')
+const outputPath = resolve('public/Resume-Stefan-Shulyatev.pdf')
 const previewPath = resolve('tmp/resume-preview.png')
 const sourcePath = resolve('scripts/resume.html')
 

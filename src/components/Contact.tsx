@@ -28,8 +28,8 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title">
-      <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
+    <section id="contact" aria-labelledby="contact-title" className="flex min-h-[calc(100svh-4rem)] items-center">
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <Reveal>

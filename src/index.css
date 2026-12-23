@@ -14,6 +14,8 @@
   --accent-hover: #5d6bd8;
   --accent-contrast: #ffffff;
   --accent-soft: rgba(111, 125, 230, 0.12);
+  --github: #4f5bd5;
+  --github-hover: #3e49bd;
 }
 
 .dark {
@@ -28,6 +30,8 @@
   --accent-hover: #aab3ff;
   --accent-contrast: #040404;
   --accent-soft: rgba(149, 161, 249, 0.14);
+  --github: #aab3ff;
+  --github-hover: #c3caff;
 }
 
 @theme inline {
@@ -48,7 +52,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
 
   body {

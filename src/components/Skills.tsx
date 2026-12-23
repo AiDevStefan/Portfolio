@@ -1,13 +1,13 @@
-﻿import { Code2, Layers3, Sparkles, Wrench } from 'lucide-react'
+﻿import { Code2, Layers3, Wrench } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
 
-const icons = [Code2, Layers3, Sparkles, Wrench]
+const icons = [Code2, Layers3, Wrench]
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-b border-[var(--line)] dark:border-[var(--line)]">
-      <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
+    <section id="skills" aria-labelledby="skills-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)] dark:border-[var(--line)]">
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
         <div className="max-w-2xl">
           <Reveal>
             <p className="text-sm font-medium text-[var(--fg-muted)] dark:text-[var(--fg-muted)]">Стек</p>
@@ -24,7 +24,7 @@ export default function Skills() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
           {skillGroups.map((group, index) => {
             const Icon = icons[index] ?? Code2
 

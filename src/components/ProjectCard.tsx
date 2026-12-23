@@ -194,14 +194,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         ))}
       </ul>
 
-      <div className="relative z-10 mt-6 flex items-center gap-4 border-t border-[var(--line)] pt-4 text-sm">
+      <div className="relative z-10 mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--line)] pt-4 text-sm">
         {repoUrl && (
           <a
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Открыть репозиторий проекта ${project.title} на GitHub`}
-            className="inline-flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+            className="inline-flex items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)] px-3 py-1.5 font-medium text-[var(--github)] transition-colors hover:border-[var(--github)] hover:text-[var(--github-hover)]"
           >
             <BrandIcon name="github" className="size-4" />
             GitHub
@@ -213,7 +213,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Открыть демо проекта ${project.title}`}
-            className="inline-flex items-center gap-2 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+            className="inline-flex items-center gap-2 rounded-md bg-[#FF5C00] px-3 py-1.5 font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
           >
             Демо
             <ArrowUpRight className="size-4" aria-hidden="true" />
