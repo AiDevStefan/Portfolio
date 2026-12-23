@@ -39,7 +39,7 @@ export const projects: Project[] = [
       'Крипто- и погодная панель Pulse: живые курсы BTC/ETH/SOL (CoinGecko), погода (Open-Meteo), график цены, поиск по активам, аналитика и настройки.',
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Recharts', 'Tailwind CSS', 'Framer Motion', 'React Router'],
-    repoUrl: 'https://github.com/AiDevStefan/new-dashboard',
+    repoUrl: 'https://github.com/AiDevStefan/dashboard',
     image: '/dashboard-preview.jpg',
   },
   {
