@@ -40,6 +40,7 @@ export const projects: Project[] = [
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Recharts', 'Tailwind CSS', 'Framer Motion', 'React Router'],
     repoUrl: 'https://github.com/AiDevStefan/dashboard',
+    demoUrl: 'https://dashbrd-five.vercel.app/',
     image: '/dashboard-preview.jpg',
   },
   {

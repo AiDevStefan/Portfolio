@@ -10,6 +10,13 @@ export const profile = {
     'Использую AI-assisted development для ускорения. Проектирую архитектуру, контролирую типы и качество кода. React, TypeScript, Tailwind.',
 }
 
+export const profileFacts: { label: string; value: string }[] = [
+  { label: 'Роль', value: profile.role },
+  { label: 'Локация', value: profile.location },
+  { label: 'Фокус', value: 'React, TypeScript, Next.js, AI/LLM-интеграции' },
+  { label: 'Формат', value: 'Стажировка, junior-позиции, совместные проекты' },
+]
+
 export const navigation: NavItem[] = [
   { id: 'projects', label: 'Проекты' },
   { id: 'skills', label: 'Стек' },
