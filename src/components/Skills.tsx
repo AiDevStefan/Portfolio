@@ -34,15 +34,15 @@ export default function Skills() {
                     <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--fg-subtle)]">{group.title}</h3>
                   </div>
 
-                  <ul className="flex flex-wrap gap-2.5" aria-label={group.title}>
+                  <ul className="flex flex-wrap gap-x-6 gap-y-3.5" aria-label={group.title}>
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="group/pill inline-flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-surface-2)] px-4 font-mono text-[13px] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF5C00] hover:shadow-[0_0_26px_-8px_rgba(255,92,0,0.65)]"
+                        className="group/pill inline-flex items-center gap-2.5 py-1 font-mono text-sm text-[var(--fg)]"
                       >
                         <SkillIcon
                           name={item}
-                          className="size-[18px] shrink-0 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
+                          className="size-7 shrink-0 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
                         />
                         {item}
                       </li>
