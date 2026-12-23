@@ -1,4 +1,4 @@
-﻿import { ArrowRight } from 'lucide-react'
+﻿import { ArrowRight, Download } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '../data/profile'
 import HeroBackground from './HeroBackground'
@@ -113,9 +113,18 @@ export default function Hero() {
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center rounded-lg border border-[#FFFFFF] bg-transparent px-4 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#000000]"
+            className="inline-flex items-center rounded-lg border border-[var(--fg)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:bg-[var(--fg)] hover:text-[var(--bg)]"
           >
             Связаться
+          </a>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            Резюме
           </a>
         </motion.div>
       </div>

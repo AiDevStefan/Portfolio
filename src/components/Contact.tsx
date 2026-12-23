@@ -1,9 +1,32 @@
 ﻿import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { profile, socials } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import Reveal from './Reveal'
 
+const fieldClass =
+  'w-full rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] transition-colors focus:border-[var(--accent)]'
+
 export default function Contact() {
+  const [status, setStatus] = useState<string | null>(null)
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('name') ?? '').trim()
+    const email = String(form.get('email') ?? '').trim()
+    const message = String(form.get('message') ?? '').trim()
+    if (!name || !email || !message) {
+      setStatus('Заполните все поля.')
+      return
+    }
+    const subject = `Сообщение с портфолио от ${name}`
+    const body = `${message}\n\n---\n${name}\n${email}`
+    setStatus(`Открываю почтовый клиент… Если ничего не произошло, напишите на ${profile.email}`)
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
   return (
     <section id="contact" aria-labelledby="contact-title">
       <div className="mx-auto max-w-5xl px-6 py-20 md:px-12">
@@ -53,12 +76,7 @@ export default function Contact() {
 
           <Reveal delay={0.12}>
             <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-surface)] p-6">
-              <form
-                action={`mailto:${profile.email}`}
-                method="post"
-                encType="text/plain"
-                className="space-y-4"
-              >
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label htmlFor="name" className="mb-2 block text-sm font-medium text-[var(--fg)]">
                     Имя
@@ -67,8 +85,9 @@ export default function Contact() {
                     id="name"
                     name="name"
                     type="text"
+                    required
                     autoComplete="name"
-                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
+                    className={fieldClass}
                     placeholder="Ваше имя"
                   />
                 </div>
@@ -80,8 +99,9 @@ export default function Contact() {
                     id="email"
                     name="email"
                     type="email"
+                    required
                     autoComplete="email"
-                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
+                    className={fieldClass}
                     placeholder="name@example.com"
                   />
                 </div>
@@ -93,16 +113,22 @@ export default function Contact() {
                     id="message"
                     name="message"
                     rows={5}
-                    className="w-full rounded-md border border-[#2a2a2f] bg-[#111111] px-3 py-2.5 text-sm text-[#F2F1F2] placeholder:text-[#8E909A] transition-colors focus:border-[#95A1F9] focus:outline-none"
+                    required
+                    className={fieldClass}
                     placeholder="Коротко опишите задачу или вопрос"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33] focus-visible:outline-[#FF5C00]"
+                  className="inline-flex items-center rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
                 >
                   Отправить
                 </button>
+                {status && (
+                  <p role="status" className="text-xs leading-5 text-[var(--fg-muted)]">
+                    {status}
+                  </p>
+                )}
               </form>
             </div>
           </Reveal>

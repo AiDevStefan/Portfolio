@@ -86,16 +86,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #040404;
+    background: var(--bg);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #95a1f9;
+    background: var(--accent);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #aab3ff;
+    background: var(--accent-hover);
   }
 
   @media (prefers-reduced-motion: reduce) {

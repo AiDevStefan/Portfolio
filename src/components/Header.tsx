@@ -1,11 +1,24 @@
 ﻿import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navigation, profile, socials } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]/90 backdrop-blur dark:border-[var(--line)] dark:bg-[var(--bg)]/90">
@@ -37,7 +50,7 @@ export default function Header() {
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
-                  className="inline-flex size-9 items-center justify-center rounded-md text-[#95A1F9] transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[#AAB4FF]"
+                  className="inline-flex size-9 items-center justify-center rounded-md text-[var(--accent)] transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--accent-hover)]"
                 >
                   <BrandIcon name={social.icon} className="size-5" />
                 </a>
@@ -46,6 +59,7 @@ export default function Header() {
           </div>
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
@@ -85,7 +99,7 @@ export default function Header() {
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noopener noreferrer' : undefined}
                     aria-label={social.label}
-                    className="inline-flex text-[#95A1F9] transition-colors hover:text-[#AAB4FF]"
+                    className="inline-flex text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
                   >
                     <BrandIcon name={social.icon} className="size-5" />
                   </a>

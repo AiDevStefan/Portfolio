@@ -26,7 +26,6 @@ export interface Project {
   icon?: ProjectIconName
   accent?: ProjectAccent
   image?: string
-  video?: string
 }
 
 export interface SkillGroup {

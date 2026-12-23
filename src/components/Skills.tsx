@@ -1,8 +1,8 @@
-﻿import { Code2, Layers3, Wrench } from 'lucide-react'
+﻿import { Code2, Layers3, Sparkles, Wrench } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
 
-const icons = [Code2, Layers3, Wrench]
+const icons = [Code2, Layers3, Sparkles, Wrench]
 
 export default function Skills() {
   return (
@@ -24,7 +24,7 @@ export default function Skills() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, index) => {
             const Icon = icons[index] ?? Code2
 

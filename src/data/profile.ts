@@ -11,9 +11,17 @@ export const profile = {
 }
 
 export const navigation: NavItem[] = [
+  { id: 'about', label: 'О себе' },
   { id: 'projects', label: 'Проекты' },
   { id: 'skills', label: 'Стек' },
   { id: 'contact', label: 'Контакты' },
+]
+
+export const profileFacts: { label: string; value: string }[] = [
+  { label: 'Роль', value: profile.role },
+  { label: 'Локация', value: profile.location },
+  { label: 'Фокус', value: 'React, TypeScript, Next.js, AI/LLM-интеграции' },
+  { label: 'Формат', value: 'Стажировка, junior-позиции, совместные проекты' },
 ]
 
 export const socials: SocialLink[] = [

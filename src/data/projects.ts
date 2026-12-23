@@ -15,7 +15,7 @@ export const projects: Project[] = [
     title: '3D Avatar Scanner',
     description:
       'Интерактивный 3D-сканер аватара в стиле терминатора. Визуализация точечного облака (point cloud), матричные эффекты и интерактивный интерфейс.',
-    note: 'Пет-проект',
+    note: 'Pet-проект',
     stack: ['React', 'Three.js', 'WebGL', 'Tailwind CSS'],
     repoUrl: 'https://github.com/AiDevStefan/skynet-avatar',
     demoUrl: 'https://3davatar-pied.vercel.app/',
@@ -26,18 +26,19 @@ export const projects: Project[] = [
   {
     title: 'Toptyzhka',
     description:
-      'Сайт для частного детского сада. Адаптивная верстка, современный интерфейс.',
+      'Сайт частного детского сада: страницы услуг, групп и новостей, онлайн-запись с сохранением заявок в PostgreSQL (Prisma), админ-панель и SEO-метаданные. Адаптивная вёрстка и современный интерфейс.',
     note: 'Коммерческий проект',
-    stack: ['TypeScript', 'React'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'Tailwind CSS', 'Framer Motion'],
     repoUrl: 'https://github.com/AiDevStefan/toptyzhka',
     demoUrl: 'https://toptyzhka.vercel.app/',
     image: '/toptyzhka-preview.jpg',
   },
   {
     title: 'New Dashboard',
-    description: 'Панель управления (дашборд) с интерактивными элементами и графиками.',
+    description:
+      'Крипто- и погодная панель Pulse: живые курсы BTC/ETH/SOL (CoinGecko), погода (Open-Meteo), график цены, поиск по активам, аналитика и настройки.',
     note: 'Pet-проект',
-    stack: ['JavaScript', 'React'],
+    stack: ['TypeScript', 'React', 'Recharts', 'Tailwind CSS', 'Framer Motion', 'React Router'],
     repoUrl: 'https://github.com/AiDevStefan/new-dashboard',
     image: '/dashboard-preview.jpg',
   },
@@ -58,7 +59,7 @@ export const projects: Project[] = [
     description:
       'Демо-магазин электросамокатов: каталог, корзина, избранное, оформление заказа, личный кабинет и админ-страницы. Данные сохраняются локально (localStorage).',
     note: 'Pet-проект / Demo',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Zod'],
     repoUrl: 'https://github.com/AiDevStefan/Escoot',
     demoUrl: 'https://escoot-indol.vercel.app/',
     image: '/escoot-preview.jpg',
