@@ -6,7 +6,7 @@ export const skillGroups: SkillGroup[] = [
     items: ['TypeScript', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    title: 'Frameworks & Libraries',
+    title: 'Frameworks',
     items: ['React', 'Next.js', 'Tailwind CSS', 'Zustand'],
   },
   {

@@ -2,18 +2,18 @@
 
 export const profile = {
   name: 'Stefan',
-  role: 'AI-Assisted Frontend Developer',
+  role: 'Frontend Developer',
   location: 'Москва, удалённо',
   email: '1stefan@ro.ru',
   resumeUrl: '/Resume-Stefan-Shulyatev.pdf',
   summary:
-    'Использую AI-assisted development для ускорения. Проектирую архитектуру, контролирую типы и качество кода. React, TypeScript, Tailwind.',
+    'Собираю быстрые интерфейсы на React и TypeScript. От идеи до деплоя — за пару вечеров, без воды.',
 }
 
 export const profileFacts: { label: string; value: string }[] = [
   { label: 'Роль', value: profile.role },
   { label: 'Локация', value: profile.location },
-  { label: 'Фокус', value: 'React, TypeScript, Next.js, AI/LLM-интеграции' },
+  { label: 'Фокус', value: 'React, TypeScript, Next.js, AI-интеграции' },
   { label: 'Формат', value: 'Стажировка, junior-позиции, совместные проекты' },
 ]
 

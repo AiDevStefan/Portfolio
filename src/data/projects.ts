@@ -2,9 +2,9 @@ import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
-    title: 'Portfolio',
+    title: 'Portfolio: визитка без воды',
     description:
-      'Моё личное портфолио. Строгий дизайн, поддержка темной и светлой темы, плавные анимации.',
+      'Личная визитка с двумя темами и плавными анимациями. Грузится быстро — рекрутер видит суть сразу.',
     note: 'Pet-проект',
     stack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
     repoUrl: 'https://github.com/AiDevStefan/Portfolio',
@@ -12,9 +12,9 @@ export const projects: Project[] = [
     image: '/portfolio-preview.jpg',
   },
   {
-    title: '3D Avatar Scanner',
+    title: '3D Avatar: Терминатор одобряет',
     description:
-      'Интерактивный 3D-сканер аватара в стиле терминатора. Визуализация точечного облака (point cloud), матричные эффекты и интерактивный интерфейс.',
+      'Сканер лица в стиле Терминатора: point cloud, WebGL и матричные эффекты. Вау-демо для портфолио.',
     note: 'Pet-проект',
     stack: ['React', 'Three.js', 'WebGL', 'Tailwind CSS'],
     repoUrl: 'https://github.com/AiDevStefan/skynet-avatar',
@@ -24,31 +24,31 @@ export const projects: Project[] = [
     image: '/avatar-preview.jpg',
   },
   {
-    title: 'Toptyzhka',
+    title: 'Toptyzhka: садик без хаоса',
     description:
-      'Сайт частного детского сада: страницы услуг, групп и новостей, онлайн-запись с сохранением заявок в PostgreSQL (Prisma), админ-панель и SEO-метаданные. Адаптивная вёрстка и современный интерфейс.',
+      'Сайт частного детского сада: услуги, группы, новости и онлайн-запись. Заявки — сразу в PostgreSQL.',
     note: 'Коммерческий проект',
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'Tailwind CSS', 'Framer Motion'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'Tailwind CSS'],
     repoUrl: 'https://github.com/AiDevStefan/toptyzhka',
     demoUrl: 'https://toptyzhka.vercel.app/',
     image: '/toptyzhka-preview.jpg',
   },
   {
-    title: 'New Dashboard',
+    title: 'Pulse: крипта и погода',
     description:
-      'Крипто- и погодная панель Pulse: живые курсы BTC/ETH/SOL (CoinGecko), погода (Open-Meteo), график цены, поиск по активам, аналитика и настройки.',
+      'Дашборд для крипты и погоды: живые курсы BTC/ETH/SOL, график, поиск по активам и аналитика.',
     note: 'Pet-проект',
-    stack: ['TypeScript', 'React', 'Recharts', 'Tailwind CSS', 'Framer Motion', 'React Router'],
+    stack: ['TypeScript', 'React', 'Recharts', 'Tailwind CSS'],
     repoUrl: 'https://github.com/AiDevStefan/dashboard',
     demoUrl: 'https://dashbrd-five.vercel.app/',
     image: '/dashboard-preview.jpg',
   },
   {
-    title: 'RAG Chatbot',
+    title: 'RAG Chatbot: ответы из PDF',
     description:
-      'AI-ассистент по документам: загрузка PDF и веб-страниц, эмбеддинги all-MiniLM-L6-v2 (transformers.js, 384 измерения), косинусный поиск и ответы с источниками через GigaChat API. Локальное JSON-хранилище или Supabase pgvector.',
+      'AI-ассистент по PDF: отвечает на вопросы со ссылками на источники. Для тех, кому лень читать 50 страниц.',
     note: 'Pet-проект / AI Demo',
-    stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'transformers.js', 'GigaChat API', 'pgvector'],
+    stack: ['Next.js', 'transformers.js', 'GigaChat API', 'pgvector'],
     repoUrl: 'https://github.com/AiDevStefan/rag-chatbot',
     demoUrl: 'https://rag-chatbot-tau-six.vercel.app/',
     icon: 'Binary',
@@ -56,17 +56,15 @@ export const projects: Project[] = [
     image: '/rag-chatbot-preview.jpg',
   },
   {
-    title: 'EScoot Shop',
+    title: 'EScoot Shop: магазин за вечер',
     description:
-      'Демо-магазин электросамокатов: каталог, корзина, избранное, оформление заказа, личный кабинет и админ-страницы. Данные сохраняются локально (localStorage).',
+      'Демо-магазин электросамокатов: каталог, корзина, заказ и админка. Всё в localStorage — кликай сразу.',
     note: 'Pet-проект / Demo',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Zod'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand'],
     repoUrl: 'https://github.com/AiDevStefan/Escoot',
     demoUrl: 'https://escoot-indol.vercel.app/',
     image: '/escoot-preview.jpg',
     icon: 'Braces',
     accent: 'blue',
-  }
+  },
 ]
-
-

@@ -4,9 +4,12 @@ import type { FormEvent } from 'react'
 import { profile, socials } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
+
+const labelClass = 'mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--fg-subtle)]'
 
 const fieldClass =
-  'w-full rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] transition-colors focus:border-[var(--accent)]'
+  'w-full rounded-md border border-[var(--line)] bg-[var(--bg-surface-2)] px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] transition-colors focus:border-[#FF5C00]'
 
 export default function Contact() {
   const [status, setStatus] = useState<string | null>(null)
@@ -29,56 +32,51 @@ export default function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="flex min-h-[calc(100svh-4rem)] items-center">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <Reveal>
-              <p className="text-sm font-medium text-[var(--fg-muted)]">Контакты</p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 id="contact-title" className="mt-3 text-3xl font-semibold tracking-tight text-[var(--fg)] sm:text-4xl">
-                Связаться
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-4 max-w-md text-base leading-7 text-[var(--fg-muted)]">
-                Открыт к стажировке, junior-позициям и совместным проектам. Напишите удобным способом.
-              </p>
-            </Reveal>
+      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
+        <SectionHeading
+          index="04"
+          eyebrow="Контакты"
+          title="Связаться"
+          titleId="contact-title"
+          subtitle="Открыт к стажировке, junior-позициям и совместным проектам."
+        />
 
-            <div className="mt-8 flex flex-col gap-4">
-              {socials.map((social, index) => {
-                const external = social.href.startsWith('http')
-                return (
-                  <Reveal key={social.label} delay={0.12 + index * 0.06}>
-                    <a
-                      href={social.href}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noopener noreferrer' : undefined}
-                      className="group flex items-center gap-4 py-1"
-                    >
-                      <span className="inline-flex shrink-0 text-[#FF7A00] transition-colors group-hover:text-[#FF9A45]">
-                        <BrandIcon name={social.icon} className="size-6" />
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+          <div className="flex flex-col gap-2.5">
+            {socials.map((social, index) => {
+              const external = social.href.startsWith('http')
+              return (
+                <Reveal key={social.label} delay={0.1 + index * 0.05}>
+                  <a
+                    href={social.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className="group flex h-14 items-center gap-3 rounded-lg border border-[var(--line)] bg-[var(--bg-surface)] px-4 transition-all duration-200 hover:border-[#FF5C00] hover:shadow-[0_0_28px_-10px_rgba(255,92,0,0.55)]"
+                  >
+                    <span className="inline-flex shrink-0 text-[#FF7A00] transition-colors group-hover:text-[#FF9A45]">
+                      <BrandIcon name={social.icon} className="size-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium leading-5 text-[var(--fg)]">{social.label}</span>
+                      <span className="block truncate font-mono text-xs leading-4 text-[var(--fg-muted)] transition-colors group-hover:text-[var(--fg)]">
+                        {social.value}
                       </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-medium text-[var(--fg)]">{social.label}</span>
-                        <span className="block truncate text-sm text-[var(--fg-muted)] transition-colors group-hover:text-[var(--fg)]">
-                          {social.value}
-                        </span>
-                      </span>
-                      <ArrowUpRight className="ml-auto size-4 shrink-0 text-[var(--fg-subtle)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF7A00]" aria-hidden="true" />
-                    </a>
-                  </Reveal>
-                )
-              })}
-            </div>
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 shrink-0 text-[var(--fg-subtle)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF5C00]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Reveal>
+              )
+            })}
           </div>
 
-          <Reveal delay={0.12}>
-            <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-surface)] p-6">
-              <form onSubmit={handleSubmit} className="space-y-4">
+          <Reveal delay={0.15}>
+            <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-surface)] p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-[var(--fg)]">
+                  <label htmlFor="name" className={labelClass}>
                     Имя
                   </label>
                   <input
@@ -92,7 +90,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-[var(--fg)]">
+                  <label htmlFor="email" className={labelClass}>
                     Email
                   </label>
                   <input
@@ -106,7 +104,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-[var(--fg)]">
+                  <label htmlFor="message" className={labelClass}>
                     Сообщение
                   </label>
                   <textarea
@@ -120,7 +118,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center rounded-md bg-[#FF5C00] px-4 py-2.5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-[#FF5C00] px-5 text-sm font-medium text-[#000000] transition-colors hover:bg-[#FF7A33]"
                 >
                   Отправить
                 </button>
