@@ -1,25 +1,11 @@
-﻿import { Atom, Boxes, Braces, Code2, FileCode2, GitBranch, Layers3, ListChecks, Palette, PenTool, Wind, Wrench, Zap } from 'lucide-react'
+﻿import { Code2, Layers3, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
+import { SkillIcon } from './SkillIcon'
 
 const groupIcons: LucideIcon[] = [Code2, Layers3, Wrench]
-
-const skillIcons: Record<string, LucideIcon> = {
-  TypeScript: FileCode2,
-  JavaScript: Braces,
-  HTML: Code2,
-  CSS: Palette,
-  React: Atom,
-  'Next.js': Layers3,
-  'Tailwind CSS': Wind,
-  Zustand: Boxes,
-  Git: GitBranch,
-  Vite: Zap,
-  Figma: PenTool,
-  ESLint: ListChecks,
-}
 
 export default function Skills() {
   return (
@@ -49,22 +35,18 @@ export default function Skills() {
                   </div>
 
                   <ul className="flex flex-wrap gap-2.5" aria-label={group.title}>
-                    {group.items.map((item) => {
-                      const SkillIcon = skillIcons[item] ?? Code2
-
-                      return (
-                        <li
-                          key={item}
-                          className="group/pill inline-flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-surface-2)] px-4 font-mono text-[13px] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF5C00] hover:shadow-[0_0_26px_-8px_rgba(255,92,0,0.65)]"
-                        >
-                          <SkillIcon
-                            className="size-4 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      )
-                    })}
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="group/pill inline-flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-surface-2)] px-4 font-mono text-[13px] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF5C00] hover:shadow-[0_0_26px_-8px_rgba(255,92,0,0.65)]"
+                      >
+                        <SkillIcon
+                          name={item}
+                          className="size-[18px] shrink-0 text-[var(--fg-muted)] transition-colors duration-200 group-hover/pill:text-[#FF5C00]"
+                        />
+                        {item}
+                      </li>
+                    ))}
                   </ul>
                 </div>
               )
