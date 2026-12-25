@@ -2,6 +2,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import Reveal from './Reveal'
+import SectionBackground from './SectionBackground'
 import SectionHeading from './SectionHeading'
 import { SkillIcon } from './SkillIcon'
 
@@ -9,8 +10,13 @@ const groupIcons: LucideIcon[] = [Code2, Layers3, Wrench]
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)]">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[var(--line)]"
+    >
+      <SectionBackground variant="skills" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
         <SectionHeading
           index="03"
           eyebrow="Стек"

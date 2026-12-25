@@ -1,11 +1,17 @@
 ﻿import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
+import SectionBackground from './SectionBackground'
 import SectionHeading from './SectionHeading'
 
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)]">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[var(--line)]"
+    >
+      <SectionBackground variant="projects" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
         <SectionHeading
           index="01"
           eyebrow="Проекты"

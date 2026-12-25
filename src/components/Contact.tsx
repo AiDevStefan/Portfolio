@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import { profile, socials } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import Reveal from './Reveal'
+import SectionBackground from './SectionBackground'
 import SectionHeading from './SectionHeading'
 
 const labelClass = 'mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--fg-subtle)]'
@@ -31,8 +32,13 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="flex min-h-[calc(100svh-4rem)] items-center">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+    >
+      <SectionBackground variant="contact" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
         <SectionHeading
           index="04"
           eyebrow="Контакты"

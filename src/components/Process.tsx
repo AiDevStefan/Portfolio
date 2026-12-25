@@ -2,6 +2,7 @@
 import { profile, profileFacts, socials } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import Reveal from './Reveal'
+import SectionBackground from './SectionBackground'
 import SectionHeading from './SectionHeading'
 
 const github = socials.find((social) => social.icon === 'github')
@@ -15,8 +16,13 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--line)]">
-      <div className="mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[var(--line)]"
+    >
+      <SectionBackground variant="process" />
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 md:px-12 md:py-20">
         <SectionHeading
           index="02"
           eyebrow="О себе"
